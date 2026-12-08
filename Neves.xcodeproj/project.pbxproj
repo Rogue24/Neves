@@ -80,6 +80,8 @@
 		003F2E8330C6B7D200CAED60 /* UILabel+JKRExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8230C6B7D200CAED60 /* UILabel+JKRExtension.m */; };
 		003F2E8630C6B7EC00CAED60 /* UIFont+JKRExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8530C6B7EC00CAED60 /* UIFont+JKRExtension.m */; };
 		003F2E8930C6B87D00CAED60 /* UIColor+JKRColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8830C6B87D00CAED60 /* UIColor+JKRColor.m */; };
+		003F2E8C30C7B7D900CAED60 /* svga_influence_icon_9.svga in Resources */ = {isa = PBXBuildFile; fileRef = 003F2E8A30C7B7D900CAED60 /* svga_influence_icon_9.svga */; };
+		003F2E8D30C7B7D900CAED60 /* svga_influence_icon_10.svga in Resources */ = {isa = PBXBuildFile; fileRef = 003F2E8B30C7B7D900CAED60 /* svga_influence_icon_10.svga */; };
 		00421ADB305B85B7008EFF5D /* UserInfoCardTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00421ADA305B85B7008EFF5D /* UserInfoCardTestViewController.swift */; };
 		00421ADD305B8749008EFF5D /* user_card_106230_data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00421ADC305B8749008EFF5D /* user_card_106230_data.txt */; };
 		00421AE2305B879B008EFF5D /* EMLChatRoomUserInfoCard+Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00421ADF305B879B008EFF5D /* EMLChatRoomUserInfoCard+Model.swift */; };
@@ -716,6 +718,8 @@
 		003F2E8530C6B7EC00CAED60 /* UIFont+JKRExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIFont+JKRExtension.m"; sourceTree = "<group>"; };
 		003F2E8730C6B87D00CAED60 /* UIColor+JKRColor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+JKRColor.h"; sourceTree = "<group>"; };
 		003F2E8830C6B87D00CAED60 /* UIColor+JKRColor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+JKRColor.m"; sourceTree = "<group>"; };
+		003F2E8A30C7B7D900CAED60 /* svga_influence_icon_9.svga */ = {isa = PBXFileReference; lastKnownFileType = file; path = svga_influence_icon_9.svga; sourceTree = "<group>"; };
+		003F2E8B30C7B7D900CAED60 /* svga_influence_icon_10.svga */ = {isa = PBXFileReference; lastKnownFileType = file; path = svga_influence_icon_10.svga; sourceTree = "<group>"; };
 		00421ADA305B85B7008EFF5D /* UserInfoCardTestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoCardTestViewController.swift; sourceTree = "<group>"; };
 		00421ADC305B8749008EFF5D /* user_card_106230_data.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = user_card_106230_data.txt; sourceTree = "<group>"; };
 		00421ADE305B879B008EFF5D /* EMLChatRoomUserInfoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMLChatRoomUserInfoCard.swift; sourceTree = "<group>"; };
@@ -1671,6 +1675,8 @@
 				00520C2F3059770F001B49FE /* hudloading.svga */,
 				00520C3130597736001B49FE /* ranking_top_online.svga */,
 				00520C333059773F001B49FE /* time_line_online.svga */,
+				003F2E8A30C7B7D900CAED60 /* svga_influence_icon_9.svga */,
+				003F2E8B30C7B7D900CAED60 /* svga_influence_icon_10.svga */,
 			);
 			path = SVGA;
 			sourceTree = "<group>";
@@ -3455,6 +3461,8 @@
 				004D9B302F72A38700A7DB56 /* svip_main_lottie_1.lottie in Resources */,
 				004D9B312F72A38700A7DB56 /* svip_main_lottie_4.lottie in Resources */,
 				004D9B322F72A38700A7DB56 /* svip_main_lottie_2.lottie in Resources */,
+				003F2E8C30C7B7D900CAED60 /* svga_influence_icon_9.svga in Resources */,
+				003F2E8D30C7B7D900CAED60 /* svga_influence_icon_10.svga in Resources */,
 				71F249D62731517A00FAAD93 /* FireworkPopView.xib in Resources */,
 				71F249DA2731517A00FAAD93 /* FireworkRulePopView.xib in Resources */,
 				718915AC282620BC0003E294 /* PKChallengeView.xib in Resources */,

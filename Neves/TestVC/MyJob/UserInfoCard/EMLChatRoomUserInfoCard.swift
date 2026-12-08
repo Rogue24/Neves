@@ -496,101 +496,102 @@ private extension EMLChatRoomUserInfoCard {
     func setupManageView(_ userInfo: UserInfo) {
         var manageBtns: [UIButton] = []
         
-//        if isMe, userInfo.isInSeat { // 本人，且在座位上
-//            // 下麦
-//            let downMicBtn = UIButton(type: .system)
-//            downMicBtn.setImage("chatroom_userinfo_card_kick_down".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-//            downMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
-//            manageBtns.append(downMicBtn)
-//            
-//            if !userInfo.isSeatMute { // 麦位是否打开麦克风
-//                // 开/闭麦
-//                let toggleMuteBtn = UIButton(type: .system)
-//                let image: UIImage?
-//                if userInfo.isMicOpen {
+        if isMe, userInfo.isInSeat { // 本人，且在座位上
+            // 下麦
+            let downMicBtn = UIButton(type: .system)
+            downMicBtn.setImage("chatroom_userinfo_card_kick_down".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+            downMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
+            manageBtns.append(downMicBtn)
+            
+            if !userInfo.isSeatMute { // 麦位是否打开麦克风
+                // 开/闭麦
+                let toggleMuteBtn = UIButton(type: .system)
+                let image: UIImage?
+                if userInfo.isMicOpen {
 //                    if JKRAgoraManager.shared().noPermission {
 //                        image = "chatroom_userinfo_card_no_sound_banned".jp.image
 //                    } else {
-//                        image = "chatroom_userinfo_card_no_sound".jp.image
+                        image = "chatroom_userinfo_card_no_sound".jp.image
 //                    }
-//                } else {
-//                    image = "chatroom_userinfo_card_no_sound_banned".jp.image
-//                }
-//                toggleMuteBtn.setImage(image?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                toggleMuteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
-//                manageBtns.append(toggleMuteBtn)
-//            }
-//        }
-//        else if !isMe, let roomInfo = CrShared.baseRoomInfo { // 非本人
-//            let adminPower = ChatRoomGroupPower.admin // 3
-//            let myPower = roomInfo.groupPower
-//            let targetPower = userInfo.groupPower
-//            
-//            var isManageable = false
-//            if myPower.rawValue > adminPower.rawValue {
-//                isManageable = true
-//            } else if myPower == adminPower { // 管理员
-//                if myPower.rawValue > targetPower.rawValue {
-//                    isManageable = true
-//                } else if myPower == targetPower {
-//                    isManageable = roomInfo.groupSubPower.rawValue > userInfo.groupSubPower.rawValue
-//                }
-//            }
-//            
-//            if isManageable {
-//                // 设置权限
-//                let manageBtn = UIButton(type: .system)
-//                manageBtn.setImage("chatroom_userinfo_card_manage".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                manageBtn.addTarget(self, action: #selector(manageAction), for: .touchUpInside)
-//                manageBtns.append(manageBtn)
-//            }
-//            
-//            var isNeedOther = isManageable
-//            // 外管可以对非房主有其他操作（除设置权限）
-//            if !isNeedOther, targetPower != .owner, userInfo.hasForbidPower {
-//                isNeedOther = true
-//            }
-//            
-//            if isNeedOther {
-//                // 上/下麦
-//                let upOrDownMicBtn = UIButton(type: .system)
-//                let upOrDownMicImage: UIImage?
-//                if userInfo.isInSeat {
-//                    upOrDownMicImage = "chatroom_userinfo_card_kick_down".jp.image
-//                } else {
-//                    upOrDownMicImage = "chatroom_userinfo_card_invite_up".jp.image
-//                }
-//                upOrDownMicBtn.setImage(upOrDownMicImage?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                upOrDownMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
-//                manageBtns.append(upOrDownMicBtn)
-//                
-//                // 闭麦（用户在座位上+座位开麦+用户开麦）
-//                if userInfo.isInSeat, !userInfo.isSeatMute, userInfo.isMicOpen {
-//                    let muteBtn = UIButton(type: .system)
-//                    muteBtn.setImage("chatroom_userinfo_card_no_sound".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                    muteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
-//                    manageBtns.append(muteBtn)
-//                }
-//                
-//                // 禁言
-//                let forbidBtn = UIButton(type: .system)
-//                let forbidImage: UIImage?
-//                if userInfo.isForbidMsg {
-//                    forbidImage = "chatroom_userinfo_card_no_messages_banned".jp.image
-//                } else {
-//                    forbidImage = "chatroom_userinfo_card_no_messages".jp.image
-//                }
-//                forbidBtn.setImage(forbidImage?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                forbidBtn.addTarget(self, action: #selector(forbidAction), for: .touchUpInside)
-//                manageBtns.append(forbidBtn)
-//                
-//                // 踢出
-//                let kickoutBtn = UIButton(type: .system)
-//                kickoutBtn.setImage("chatroom_userinfo_card_kick_out".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-//                kickoutBtn.addTarget(self, action: #selector(kickoutAction), for: .touchUpInside)
-//                manageBtns.append(kickoutBtn)
-//            }
-//        }
+                } else {
+                    image = "chatroom_userinfo_card_no_sound_banned".jp.image
+                }
+                toggleMuteBtn.setImage(image?.withRenderingMode(.alwaysOriginal), for: .normal)
+                toggleMuteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
+                manageBtns.append(toggleMuteBtn)
+            }
+        }
+        else if !isMe/*, let roomInfo = CrShared.baseRoomInfo*/ { // 非本人
+            let adminPower = ChatRoomGroupPower.admin // 3
+            let myPower = ChatRoomGroupPower(rawValue: Int.random(in: 0...4))! //roomInfo.groupPower
+            let mySubPower = ChatRoomGroupAdminPower(rawValue: Bool.random() ? 0 : 350)! //roomInfo.groupSubPower
+            let targetPower = userInfo.groupPower
+            
+            var isManageable = false
+            if myPower.rawValue > adminPower.rawValue {
+                isManageable = true
+            } else if myPower == adminPower { // 管理员
+                if myPower.rawValue > targetPower.rawValue {
+                    isManageable = true
+                } else if myPower == targetPower {
+                    isManageable = mySubPower.rawValue > userInfo.groupSubPower.rawValue
+                }
+            }
+            
+            if isManageable {
+                // 设置权限
+                let manageBtn = UIButton(type: .system)
+                manageBtn.setImage("chatroom_userinfo_card_manage".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+                manageBtn.addTarget(self, action: #selector(manageAction), for: .touchUpInside)
+                manageBtns.append(manageBtn)
+            }
+            
+            var isNeedOther = isManageable
+            // 外管可以对非房主有其他操作（除设置权限）
+            if !isNeedOther, targetPower != .owner, userInfo.hasForbidPower {
+                isNeedOther = true
+            }
+            
+            if isNeedOther {
+                // 上/下麦
+                let upOrDownMicBtn = UIButton(type: .system)
+                let upOrDownMicImage: UIImage?
+                if userInfo.isInSeat {
+                    upOrDownMicImage = "chatroom_userinfo_card_kick_down".jp.image
+                } else {
+                    upOrDownMicImage = "chatroom_userinfo_card_invite_up".jp.image
+                }
+                upOrDownMicBtn.setImage(upOrDownMicImage?.withRenderingMode(.alwaysOriginal), for: .normal)
+                upOrDownMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
+                manageBtns.append(upOrDownMicBtn)
+                
+                // 闭麦（用户在座位上+座位开麦+用户开麦）
+                if userInfo.isInSeat, !userInfo.isSeatMute, userInfo.isMicOpen {
+                    let muteBtn = UIButton(type: .system)
+                    muteBtn.setImage("chatroom_userinfo_card_no_sound".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+                    muteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
+                    manageBtns.append(muteBtn)
+                }
+                
+                // 禁言
+                let forbidBtn = UIButton(type: .system)
+                let forbidImage: UIImage?
+                if userInfo.isForbidMsg {
+                    forbidImage = "chatroom_userinfo_card_no_messages_banned".jp.image
+                } else {
+                    forbidImage = "chatroom_userinfo_card_no_messages".jp.image
+                }
+                forbidBtn.setImage(forbidImage?.withRenderingMode(.alwaysOriginal), for: .normal)
+                forbidBtn.addTarget(self, action: #selector(forbidAction), for: .touchUpInside)
+                manageBtns.append(forbidBtn)
+                
+                // 踢出
+                let kickoutBtn = UIButton(type: .system)
+                kickoutBtn.setImage("chatroom_userinfo_card_kick_out".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+                kickoutBtn.addTarget(self, action: #selector(kickoutAction), for: .touchUpInside)
+                manageBtns.append(kickoutBtn)
+            }
+        }
         
         guard manageBtns.count > 0 else { return }
         

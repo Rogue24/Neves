@@ -10,25 +10,8 @@
 #import "UIColor+JKRColor.h"
 #import "JKRShimmeringLabel.h"
 #import "JKRShimmeringMask.h"
-//#import "NSString+JKRLocalized.h"
 
 @implementation UILabel (JKRExtension)
-
-static inline CGFloat JKRSafePointSize(CGFloat s, CGFloat fallback) {
-    if (!isfinite(s) || s <= 0) return (fallback > 0 ? fallback : 12);
-    if (s < 6)  return 6;
-    if (s > 96) return 96;
-    return s;
-}
-
-//static inline UIFont *JKRSafeFont(UIFont *font, CGFloat fallbackSize) {
-//    if (!font) return [UIFont systemFontOfSize:JKRSafePointSize(fallbackSize, 14)];
-//    CGFloat ps = JKRSafePointSize(font.pointSize, fallbackSize);
-//    if (!isfinite(font.pointSize) || font.pointSize <= 0 || fabs(font.pointSize - ps) > 0.01) {
-//        return [UIFont fontWithDescriptor:font.fontDescriptor size:ps];
-//    }
-//    return font;
-//}
 
 - (void)jkr_setSuidWithSuid:(nullable NSString *)suid suidLv:(NSInteger)suidLv fontSize:(CGFloat)fontSize defaultTextColor:(nullable UIColor *)defaultTextColor {
     if (!suid) {
@@ -157,15 +140,15 @@ static inline CGFloat JKRSafePointSize(CGFloat s, CGFloat fallback) {
 }
 
 - (void)jkr_setFamilyLvNameWithFamilyLv:(NSInteger)familyLv {
-//    if (familyLv == 0) {
-//        self.text = JKRLocalizedString(@"str_family_level_name1", @"");
-//    } else if (familyLv == 1) {
-//        self.text = JKRLocalizedString(@"str_family_level_name2", @"");
-//    } else if (familyLv == 2) {
-//        self.text = JKRLocalizedString(@"str_family_level_name3", @"");
-//    } else if (familyLv >= 3) {
-//        self.text = JKRLocalizedString(@"str_family_level_name4", @"");
-//    }
+    if (familyLv == 0) {
+        self.text = @"黑铁家族";
+    } else if (familyLv == 1) {
+        self.text = @"青铜家族";
+    } else if (familyLv == 2) {
+        self.text = @"白银家族";
+    } else if (familyLv >= 3) {
+        self.text = @"黄金家族";
+    }
 }
 
 - (void)jkr_setFamilyNameplatesWithFamilyNameplates:(nullable NSString *)nameplates familyLv:(NSInteger)familyLv fontSize:(CGFloat)fontSize {

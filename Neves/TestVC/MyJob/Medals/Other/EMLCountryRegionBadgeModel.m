@@ -7,7 +7,6 @@
 
 #import "EMLCountryRegionBadgeModel.h"
 #import <MJExtension/MJExtension.h>
-//#import "NSString+JKRLocalized.h"
 
 @implementation EMLCountryRegionBadgeModel
 
@@ -38,17 +37,14 @@ MJCodingImplementation
 
 - (NSString *)getBadgeRankingTitle {
     if ([self.rankType isEqualToString:@"honor"]) {
-//        return [NSString jkr_localizedString:@"str_honor_top" Holder:[NSString stringWithFormat:@"%zd", self.topN]];
         return [NSString stringWithFormat:@"荣誉TOP%zd", self.topN];
     }
     
     if ([self.rankType isEqualToString:@"influence"]) {
-//        return [NSString jkr_localizedString:@"str_influence_top" Holder:[NSString stringWithFormat:@"%zd", self.topN]];
         return [NSString stringWithFormat:@"影响力TOP%zd", self.topN];
     }
     
     if ([self.rankType isEqualToString:@"regal"]) {
-//        return [NSString jkr_localizedString:@"str_rich_top" Holder:[NSString stringWithFormat:@"%zd", self.topN]];
         return [NSString stringWithFormat:@"富豪TOP%zd", self.topN];
     }
     
