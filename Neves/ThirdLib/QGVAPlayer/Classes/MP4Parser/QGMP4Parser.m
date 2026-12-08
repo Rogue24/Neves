@@ -107,11 +107,13 @@
             }
             readBoxTypeAndLength(_fileHandle, offset, &type, &length);
             
+            // >>>>>>> JP_QG修改：防止死循环 >>>>>>>
             // 长度太小，停止继续读取。
             if (length < (kQGBoxSizeLengthInBytes + kQGBoxTypeLengthInBytes)) {
                 // 一块数据至少需要8字节（其中“头部说明”就占了8字节：长度4字节+类型4字节+真正的内容）
                 break;
             }
+            // <<<<<<< JP_QG修改：防止死循环 <<<<<<<
             
             if ((offset+length)>(calBox.startIndexInBytes+calBox.length)) {
                 //reach to super box end or not a box
