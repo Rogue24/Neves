@@ -27,9 +27,9 @@ class UniverseView: UIView {
         super.init(frame: .init(origin: .zero, size: RelationshipPlanet.universeSize))
         backgroundColor = .rgb(30, 27, 43)
         
-        let bgH: CGFloat = width * (513.0 / 375.0)
+        let bgH: CGFloat = jp_width * (513.0 / 375.0)
         bgAnimView.loopMode = .loop
-        bgAnimView.frame = [0, HalfDiffValue(height, bgH), width, bgH]
+        bgAnimView.frame = [0, HalfDiffValue(jp_height, bgH), jp_width, bgH]
         bgAnimView.isUserInteractionEnabled = false
         
         bosomFriendPlanet.universe = self

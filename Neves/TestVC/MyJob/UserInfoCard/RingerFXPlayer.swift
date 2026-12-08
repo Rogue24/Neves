@@ -1,6 +1,6 @@
 //
 //  RingerFXPlayer.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2025/5/23.
 //
@@ -365,9 +365,9 @@ private extension RingerFXPlayer {
         case .none:
             return
         case let .mp4_svga(mp4Url, _, _, _):
-            guard mp4Url.fa.isMp4Url else { return }
+            guard mp4Url.jp.isMp4Url else { return }
         case let .mp4_loopMp4(mp4Url, loopMp4Url):
-            guard mp4Url.fa.isMp4Url || loopMp4Url.fa.isMp4Url else { return }
+            guard mp4Url.jp.isMp4Url || loopMp4Url.jp.isMp4Url else { return }
         }
         
         guard self.vapView == nil else { return }
@@ -494,7 +494,7 @@ private extension RingerFXPlayer {
         guard status == .loading else { return }
         guard mp4FilePath == nil, mp4LoadTag == nil else { return }
         
-        guard mp4Url.fa.isMp4Url else {
+        guard mp4Url.jp.isMp4Url else {
             EML_DebugLog("\(myProfile)_不是MP4！")
             mp4FilePath = ""
             mp4LoadTag = nil
@@ -502,7 +502,7 @@ private extension RingerFXPlayer {
             return
         }
         
-        guard mp4Url.fa.isRemoteUrl else {
+        guard mp4Url.jp.isRemoteUrl else {
             EML_DebugLog("\(myProfile)_是本地MP4！")
             mp4FilePath = mp4Url
             mp4LoadTag = nil
@@ -514,18 +514,18 @@ private extension RingerFXPlayer {
         mp4LoadTag = newTag
         
         EML_DebugLog("\(myProfile)_MP4开始下载！")
-        FallaDownloader.downloadMP4(from: mp4Url) { [weak self] videoPath in
-            guard let self, self.mp4LoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_MP4下载成功！")
-            self.mp4FilePath = videoPath
-            self.mp4LoadTag = nil
-            self.tryPlay()
-        } failure: { [weak self] error in
-            guard let self, self.mp4LoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_MP4下载失败！", error.message)
-            self.terminateLoadingAndClear()
-            self.status = .loadFailed
-        }
+//        FallaDownloader.downloadMP4(from: mp4Url) { [weak self] videoPath in
+//            guard let self, self.mp4LoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_MP4下载成功！")
+//            self.mp4FilePath = videoPath
+//            self.mp4LoadTag = nil
+//            self.tryPlay()
+//        } failure: { [weak self] error in
+//            guard let self, self.mp4LoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_MP4下载失败！", error.message)
+//            self.terminateLoadingAndClear()
+//            self.status = .loadFailed
+//        }
     }
     
     func loadSvga(_ svgaUrl: String) {
@@ -535,27 +535,27 @@ private extension RingerFXPlayer {
         let newTag = UUID()
         svgaLoadTag = newTag
         
-        guard svgaUrl.fa.isSvgaUrl else {
+        guard svgaUrl.jp.isSvgaUrl else {
             EML_DebugLog("\(myProfile)_不是SVGA！是图片！开始下载图片!")
-            YYWebImageManager.shared().requestImage(with: URL(string: svgaUrl) ?? URL(fileURLWithPath: svgaUrl), progress: nil, transform: nil) { [weak self] image, _, _, _, _ in
-                Asyncs.main {
-                    guard let self, self.svgaLoadTag == newTag else { return }
-                    if let image {
-                        EML_DebugLog("\(self.myProfile)_图片下载成功！")
-                        self.svgaResult = .image(image)
-                        self.svgaLoadTag = nil
-                        self.tryPlay()
-                    } else {
-                        EML_DebugLog("\(self.myProfile)_图片下载失败！")
-                        self.terminateLoadingAndClear()
-                        self.status = .loadFailed
-                    }
-                }
-            }
+//            YYWebImageManager.shared().requestImage(with: URL(string: svgaUrl) ?? URL(fileURLWithPath: svgaUrl), progress: nil, transform: nil) { [weak self] image, _, _, _, _ in
+//                Asyncs.main {
+//                    guard let self, self.svgaLoadTag == newTag else { return }
+//                    if let image {
+//                        EML_DebugLog("\(self.myProfile)_图片下载成功！")
+//                        self.svgaResult = .image(image)
+//                        self.svgaLoadTag = nil
+//                        self.tryPlay()
+//                    } else {
+//                        EML_DebugLog("\(self.myProfile)_图片下载失败！")
+//                        self.terminateLoadingAndClear()
+//                        self.status = .loadFailed
+//                    }
+//                }
+//            }
             return
         }
         
-        guard svgaUrl.fa.isRemoteUrl else {
+        guard svgaUrl.jp.isRemoteUrl else {
             EML_DebugLog("\(myProfile)_是本地SVGA，直接解析！")
             var name = svgaUrl
             var components = name.components(separatedBy: ".")
@@ -579,25 +579,25 @@ private extension RingerFXPlayer {
         }
         
         EML_DebugLog("\(myProfile)_SVGA开始下载！")
-        FallaDownloader.downloadSVGA(from: svgaUrl) { [weak self] entity in
-            guard let self, self.svgaLoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_SVGA下载成功！")
-            self.svgaResult = .entity(entity)
-            self.svgaLoadTag = nil
-            self.tryPlay()
-        } failure: { [weak self] error in
-            guard let self, self.svgaLoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_SVGA下载失败！", error.message)
-            self.terminateLoadingAndClear()
-            self.status = .loadFailed
-        }
+//        FallaDownloader.downloadSVGA(from: svgaUrl) { [weak self] entity in
+//            guard let self, self.svgaLoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_SVGA下载成功！")
+//            self.svgaResult = .entity(entity)
+//            self.svgaLoadTag = nil
+//            self.tryPlay()
+//        } failure: { [weak self] error in
+//            guard let self, self.svgaLoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_SVGA下载失败！", error.message)
+//            self.terminateLoadingAndClear()
+//            self.status = .loadFailed
+//        }
     }
     
     func loadLoopMp4(_ loopMp4Url: String) {
         guard status == .loading else { return }
         guard loopMp4FilePath == nil, loopMp4LoadTag == nil else { return }
         
-        guard loopMp4Url.fa.isMp4Url else {
+        guard loopMp4Url.jp.isMp4Url else {
             EML_DebugLog("\(myProfile)_不是MP4(loop)！")
             loopMp4FilePath = ""
             loopMp4LoadTag = nil
@@ -605,7 +605,7 @@ private extension RingerFXPlayer {
             return
         }
         
-        guard loopMp4Url.fa.isRemoteUrl else {
+        guard loopMp4Url.jp.isRemoteUrl else {
             EML_DebugLog("\(myProfile)_是本地MP4(loop)！")
             loopMp4FilePath = loopMp4Url
             loopMp4LoadTag = nil
@@ -617,18 +617,18 @@ private extension RingerFXPlayer {
         loopMp4LoadTag = newTag
         
         EML_DebugLog("\(myProfile)_MP4(loop)开始下载！")
-        FallaDownloader.downloadMP4(from: loopMp4Url) { [weak self] videoPath in
-            guard let self, self.loopMp4LoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_MP4(loop)下载成功！")
-            self.loopMp4FilePath = videoPath
-            self.loopMp4LoadTag = nil
-            self.tryPlay()
-        } failure: { [weak self] error in
-            guard let self, self.loopMp4LoadTag == newTag else { return }
-            EML_DebugLog("\(self.myProfile)_MP4(loop)下载失败！", error.message)
-            self.terminateLoadingAndClear()
-            self.status = .loadFailed
-        }
+//        FallaDownloader.downloadMP4(from: loopMp4Url) { [weak self] videoPath in
+//            guard let self, self.loopMp4LoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_MP4(loop)下载成功！")
+//            self.loopMp4FilePath = videoPath
+//            self.loopMp4LoadTag = nil
+//            self.tryPlay()
+//        } failure: { [weak self] error in
+//            guard let self, self.loopMp4LoadTag == newTag else { return }
+//            EML_DebugLog("\(self.myProfile)_MP4(loop)下载失败！", error.message)
+//            self.terminateLoadingAndClear()
+//            self.status = .loadFailed
+//        }
     }
     
     func terminateLoadingAndClear() {

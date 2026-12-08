@@ -19,7 +19,7 @@ class TestScrollingSetOffsetViewController: TestBaseViewController {
         let vvv = UIView(frame: [0, 0, PortraitScreenWidth, 400])
         vvv.backgroundColor = .randomColor
         scrollView.addSubview(vvv)
-        scrollView.contentSize = vvv.size
+        scrollView.contentSize = vvv.jp_size
         
         scrollView.delegate = self
         view.addSubview(scrollView)

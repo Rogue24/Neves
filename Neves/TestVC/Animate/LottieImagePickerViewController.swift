@@ -65,7 +65,7 @@ class LottieImagePickerViewController: TestBaseViewController {
                 
                 let s: CGFloat = 5
                 let x: CGFloat = 15
-                let y = animView.maxY + 20
+                let y = animView.jp_maxY + 20
                 let w = (PortraitScreenWidth - 2 * x - 3 * s) / 4
                 let h: CGFloat = 50
                 

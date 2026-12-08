@@ -51,14 +51,14 @@ class LoopPanScrollViewController: TestBaseViewController {
         self.container = container
         
         let itemSize: CGSize = [250.px, 75.px]
-        let horInset = HalfDiffValue(container.width, itemSize.width)
+        let horInset = HalfDiffValue(container.jp_width, itemSize.width)
         let flowLayout = AdjacentScaleLayout(adjacentScale: 0.8,
                                              adjacentAlpha: 0.5,
                                              itemSize: itemSize,
                                              horInset: horInset,
                                              lineSpacing: 0)
         
-        let collectionView = UICollectionView(frame: [0, HalfDiffValue(container.height, itemSize.height), container.width, itemSize.height], collectionViewLayout: flowLayout)
+        let collectionView = UICollectionView(frame: [0, HalfDiffValue(container.jp_height, itemSize.height), container.jp_width, itemSize.height], collectionViewLayout: flowLayout)
         collectionView.backgroundColor = .clear
         collectionView.showsVerticalScrollIndicator = false
         collectionView.showsHorizontalScrollIndicator = false
@@ -69,7 +69,7 @@ class LoopPanScrollViewController: TestBaseViewController {
         self.flowLayout = flowLayout
         self.collectionView = collectionView
         
-        let panView = UIScrollView(frame: [HalfDiffValue(container.width, pageWidth), collectionView.maxY + 10, pageWidth, 50])
+        let panView = UIScrollView(frame: [HalfDiffValue(container.jp_width, pageWidth), collectionView.jp_maxY + 10, pageWidth, 50])
         panView.isUserInteractionEnabled = false // 不用响应了，因为滑动collectionView就是滑动panView
         panView.alwaysBounceHorizontal = true
         panView.isPagingEnabled = true
@@ -85,7 +85,7 @@ class LoopPanScrollViewController: TestBaseViewController {
         collectionView.addGestureRecognizer(panView.panGestureRecognizer)
         
         let slider = UISlider()
-        slider.frame = [16, container.maxY + 20, PortraitScreenWidth - 32, 20]
+        slider.frame = [16, container.jp_maxY + 20, PortraitScreenWidth - 32, 20]
         slider.minimumValue = -50
         slider.maximumValue = 50
         slider.value = 0
@@ -128,7 +128,7 @@ class LoopPanScrollViewController: TestBaseViewController {
         
         flowLayout.lineSpacing = value
         
-        panView.frame = [HalfDiffValue(container.width, pageWidth), collectionView.maxY + 10, pageWidth, 50]
+        panView.frame = [HalfDiffValue(container.jp_width, pageWidth), collectionView.jp_maxY + 10, pageWidth, 50]
         panView.contentSize = [CGFloat(itemTotal) * pageWidth, 0]
         
         scrollToItem(at: indexPath.item, animated: false)

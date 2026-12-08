@@ -32,7 +32,7 @@ class HashTestViewController: TestBaseViewController {
         btn1.setTitle("test1", for: .normal)
         btn1.setTitleColor(.randomColor, for: .normal)
         btn1.sizeToFit()
-        btn1.origin = [50, 150]
+        btn1.jp_origin = [50, 150]
         btn1.addTarget(self, action: #selector(test1), for: .touchUpInside)
         view.addSubview(btn1)
         
@@ -41,7 +41,7 @@ class HashTestViewController: TestBaseViewController {
         btn2.setTitle("test2", for: .normal)
         btn2.setTitleColor(.randomColor, for: .normal)
         btn2.sizeToFit()
-        btn2.origin = [50, 220]
+        btn2.jp_origin = [50, 220]
         btn2.addTarget(self, action: #selector(test2), for: .touchUpInside)
         view.addSubview(btn2)
     }

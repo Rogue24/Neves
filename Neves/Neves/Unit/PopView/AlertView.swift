@@ -94,7 +94,7 @@ class AlertView: UIView, PopActionViewCompatible {
             contentView.addSubview(btn)
             
             if i == (actions.count - 1) {
-                h = btn.maxY + 20.px
+                h = btn.jp_maxY + 20.px
             } else {
                 btnX += (btnW + textX)
             }

@@ -31,6 +31,10 @@
 #import "OCEqualTestViewController.h"
 #import "MyCache.h"
 // -----------
+#import "EMLLogger.h"
+#import "UIView+VAP.h"
+#import "QGVAPWrapView.h"
+#import "QGMP4AnimatedImageFrame.h"
 #import "NSString+ResizeQuality.h"
 #import "EMLRankingUsersModel.h"
 #import "JKRUserMedalsList.h"
@@ -39,6 +43,9 @@
 #import "JKRShimmeringMask.h"
 #import "EMLProfileMedalIntegralCollectionViewCell.h"
 #import "JKRMedalIconV2Model.h"
+#import "JKRInfluenceLvView.h"
+#import "EMLCPRingInfoModel.h"
+#import "UILabel+JKRExtension.h"
 
 // JPBasic
 #import "JPInline.h"

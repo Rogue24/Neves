@@ -35,7 +35,7 @@ class NestScrollViewController: TestBaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        mainScrollView.origin = [HalfDiffValue(PortraitScreenWidth, SubViewSize.width), NavTopMargin + 30.px]
+        mainScrollView.jp_origin = [HalfDiffValue(PortraitScreenWidth, SubViewSize.width), NavTopMargin + 30.px]
         view.addSubview(mainScrollView)
         mainScrollView.ptDelegate = self
         
@@ -51,7 +51,7 @@ class NestScrollViewController: TestBaseViewController {
             subLabel.isUserInteractionEnabled = true
             subLabel.tag = i + 1
             mainScrollView.addSubview(subLabel)
-            h = subLabel.maxY
+            h = subLabel.jp_maxY
         }
         mainScrollView.jp.contentInsetAdjustmentNever()
         mainScrollView.isPagingEnabled = true
@@ -75,7 +75,7 @@ class NestScrollViewController: TestBaseViewController {
 
 extension NestScrollViewController {
     func showPopView() {
-        let index = Int(round(Double(mainScrollView.contentOffset.y / mainScrollView.height)))
+        let index = Int(round(Double(mainScrollView.contentOffset.y / mainScrollView.jp_height)))
         guard let subview = mainScrollView.viewWithTag(index + 1) else { return }
         showPopView(on: subview)
     }
@@ -197,14 +197,14 @@ class PopScrollView: UIView {
     func show() {
         UIView.animate(withDuration: 0.45, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 1, options: [], animations: {
             self.layer.backgroundColor = UIColor(white: 0, alpha: 0.5).cgColor
-            self.contentView.y = self.height - self.contentView.height
+            self.contentView.jp_y = self.jp_height - self.contentView.jp_height
         }, completion: nil)
     }
     
     func close() {
         UIView.animate(withDuration: 0.3) {
             self.layer.backgroundColor = UIColor(white: 0, alpha: 0).cgColor
-            self.contentView.y = self.height
+            self.contentView.jp_y = self.jp_height
         } completion: { _ in
             self.removeFromSuperview()
             self.closed?(self)

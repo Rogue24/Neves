@@ -1,11 +1,13 @@
 //
 //  SVGAExImageView..swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2024/10/25.
 //
 
 import UIKit
+import SVGAPlayer_Optimized
+import Kingfisher
 
 @objc
 enum SVGAExImgViewUseType: Int {
@@ -106,8 +108,8 @@ class SVGAExImageView: UIView {
         viewBounds = bounds
     }
     
-    deinit {
-        imgView?.jkr_cancelCurrentImageRequest()
+    isolated deinit {
+        imgView?.kf.cancelDownloadTask()
         player?.clean()
 //        print("jpjpjp SVGAExImageView 死！！！")
     }
@@ -242,13 +244,13 @@ private extension SVGAExImageView {
         switch source {
         case let .image(img):
             imgView = _getImgView()
-            imgView.jkr_cancelCurrentImageRequest()
+            imgView.kf.cancelDownloadTask()
             imgView.image = img
             sourceDidSet?(true)
             
         case let .asset(name):
             imgView = _getImgView()
-            imgView.jkr_cancelCurrentImageRequest()
+            imgView.kf.cancelDownloadTask()
             imgView.image = UIImage(named: name)
             sourceDidSet?(true)
             
@@ -258,49 +260,49 @@ private extension SVGAExImageView {
             let imgURL: URL?
             if isGrayscale {
                 // image的灰度处理#0：给url添加灰度标识
-                imgURL = URL(string: url.fa.addOrUpdateParam(grayscaleKey, "0"))
+                imgURL = URL(string: url.jp.addOrUpdateParam(grayscaleKey, "0"))
             } else {
                 imgURL = URL(string: url)
             }
             
             let kPlaceholder = placeholder ?? (isUseCurrentImageAsPlaceholder ? imgView.image : nil)
             
-            var options: JKRWebImageOptions = []
-            if animated {
-                options.insert(.setImageWithFadeAnimation)
-            }
-            switch imgViewUseType {
-            case .normal, .sweep:
-                options.insert(.ignoreAnimatedImage)
-            case .gif:
-                if isGrayscale { // image的灰度处理#1：灰度处理无需展示动图
-                    options.insert(.ignoreAnimatedImage)
-                }
-            }
-            
-            imgView.jkr_setImage(with: imgURL,
-                                 placeholder: kPlaceholder,
-                                 loadErrorPlaceholder: nil,
-                                 options: options,
-                                 progress: nil) { image, _ in
-                if isGrayscale { // image的灰度处理#2：生成灰度图
-                    return image.byGrayscale() ?? image
-                } else {
-                    return image
-                }
-            } completion: { [weak self] image, _, _, kURL, _ in
-                guard let self, let sourceDidSet = self.sourceDidSet, image != nil, imgURL == kURL else { return }
-                sourceDidSet(true)
-            }
-            
-            if let sweepImgView = imgView as? SweepImageView {
-                // image的灰度处理#3：灰度处理无需扫光
-                if !isGrayscale, isSweep {
-                    sweepImgView.startSweep()
-                } else {
-                    sweepImgView.stopSweep()
-                }
-            }
+//            var options: JKRWebImageOptions = []
+//            if animated {
+//                options.insert(.setImageWithFadeAnimation)
+//            }
+//            switch imgViewUseType {
+//            case .normal, .sweep:
+//                options.insert(.ignoreAnimatedImage)
+//            case .gif:
+//                if isGrayscale { // image的灰度处理#1：灰度处理无需展示动图
+//                    options.insert(.ignoreAnimatedImage)
+//                }
+//            }
+//            
+//            imgView.jkr_setImage(with: imgURL,
+//                                 placeholder: kPlaceholder,
+//                                 loadErrorPlaceholder: nil,
+//                                 options: options,
+//                                 progress: nil) { image, _ in
+//                if isGrayscale { // image的灰度处理#2：生成灰度图
+//                    return image.byGrayscale() ?? image
+//                } else {
+//                    return image
+//                }
+//            } completion: { [weak self] image, _, _, kURL, _ in
+//                guard let self, let sourceDidSet = self.sourceDidSet, image != nil, imgURL == kURL else { return }
+//                sourceDidSet(true)
+//            }
+//            
+//            if let sweepImgView = imgView as? SweepImageView {
+//                // image的灰度处理#3：灰度处理无需扫光
+//                if !isGrayscale, isSweep {
+//                    sweepImgView.startSweep()
+//                } else {
+//                    sweepImgView.stopSweep()
+//                }
+//            }
             
         case let .svga(_, isGrayscale, placeholder):
             // svga的灰度处理#0：需要使用imgView展示首帧灰度图
@@ -311,7 +313,7 @@ private extension SVGAExImageView {
             }
             
             imgView = _getImgView()
-            imgView.jkr_cancelCurrentImageRequest()
+            imgView.kf.cancelDownloadTask()
             imgView.image = image
             
         case let .svgaEntity(_, isGrayscale):
@@ -322,7 +324,7 @@ private extension SVGAExImageView {
             }
             
             imgView = _getImgView()
-            imgView.jkr_cancelCurrentImageRequest()
+            imgView.kf.cancelDownloadTask()
             imgView.image = nil
             
         default:
@@ -362,7 +364,7 @@ private extension SVGAExImageView {
             case .normal:
                 imgView = UIImageView()
             case .gif:
-                imgView = YYAnimatedImageView()
+                imgView = AnimatedImageView()
             case .sweep:
                 let sweepImgView = SweepImageView()
                 sweepImgView.sweepWidth = sweepWidth
@@ -376,8 +378,8 @@ private extension SVGAExImageView {
             return imgView
         }()
         imgView.contentMode = imageContentMode
-        if let animImgView = imgView as? YYAnimatedImageView {
-            animImgView.runloopMode = imageRunloopMode.rawValue
+        if let animImgView = imgView as? AnimatedImageView {
+            animImgView.runLoopMode = imageRunloopMode
         }
         return imgView
     }
@@ -385,7 +387,7 @@ private extension SVGAExImageView {
     func _removeImage(isRemove: Bool) {
         guard let imgView = self.imgView else { return }
         imgView.alpha = 0
-        imgView.jkr_cancelCurrentImageRequest()
+        imgView.kf.cancelDownloadTask()
         imgView.image = nil
         if isRemove || !isMultiplex {
             imgView.removeFromSuperview()
@@ -484,27 +486,27 @@ extension SVGAExImageView: SVGAExPlayerDelegate {
         hideImage(isRemove: !isMultiplex, animated: isAnimated)
     }
     
-    func svgaExPlayer(_ player: SVGAExPlayer, statusDidChanged status: SVGAExPlayerStatus, oldStatus: SVGAExPlayerStatus) {
-        // 如果要灰度处理，必然是暂停中
-        guard status == .paused, source.isGrayscale, let imgView else { return }
-        
-        // svga的灰度处理#3：截取首帧灰度图并缓存，使用imgView展示
-        let cacheKey = player.svgaSource.fa.addOrUpdateParam(grayscaleKey, "\(playerFromFrame)")
-        let cache = YYWebImageManager.shared().cache
-        
-        // 先从缓存获取灰度图
-        var grayImg = cache?.getImageForKey(cacheKey)
-        // 没有就现场截取并缓存
-        if grayImg == nil, let kGrayImg = player.snapshotCurrentFrame()?.byGrayscale() {
-            cache?.setImage(kGrayImg, forKey: cacheKey)
-            grayImg = kGrayImg
-        }
-        
-        imgView.image = grayImg
-        imgView.alpha = 1
-        guard isAnimated else { return }
-        UIView.transition(with: imgView, duration: showDuration, options: .transitionCrossDissolve) {}
-    }
+//    func svgaExPlayer(_ player: SVGAExPlayer, statusDidChanged status: SVGAExPlayerStatus, oldStatus: SVGAExPlayerStatus) {
+//        // 如果要灰度处理，必然是暂停中
+//        guard status == .paused, source.isGrayscale, let imgView else { return }
+//        
+//        // svga的灰度处理#3：截取首帧灰度图并缓存，使用imgView展示
+//        let cacheKey = player.svgaSource.fa.addOrUpdateParam(grayscaleKey, "\(playerFromFrame)")
+//        let cache = YYWebImageManager.shared().cache
+//        
+//        // 先从缓存获取灰度图
+//        var grayImg = cache?.getImageForKey(cacheKey)
+//        // 没有就现场截取并缓存
+//        if grayImg == nil, let kGrayImg = player.snapshotCurrentFrame()?.byGrayscale() {
+//            cache?.setImage(kGrayImg, forKey: cacheKey)
+//            grayImg = kGrayImg
+//        }
+//        
+//        imgView.image = grayImg
+//        imgView.alpha = 1
+//        guard isAnimated else { return }
+//        UIView.transition(with: imgView, duration: showDuration, options: .transitionCrossDissolve) {}
+//    }
     
     func svgaExPlayer(_ player: SVGAExPlayer, svga source: String, animationDidFinishedOnce loopCount: Int) {
         playerFinishedOnceHandler?(player, source, loopCount)

@@ -1,6 +1,6 @@
 //
 //  JKRMedalIconV2Model.h
-//  Falla
+//  Neves_Example
 //
 //  勋章 V2 元素模型（与 medalsIcon 同级新增 medalsIconV2 数组的元素类型）。
 //  style: 1=印记 2=勋章 3=钻章；排序由服务端保证，客户端不重排。

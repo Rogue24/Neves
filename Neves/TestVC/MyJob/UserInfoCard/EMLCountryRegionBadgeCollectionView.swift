@@ -1,12 +1,13 @@
 //
 //  EMLCountryRegionBadgeCollectionView.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2025/6/20.
 //
 
 import UIKit
 import SnapKit
+import Kingfisher
 
 class EMLCountryRegionBadgeCollectionView: UICollectionView {
     private var models: [EMLCountryRegionBadgeModel] = []
@@ -56,15 +57,14 @@ extension EMLCountryRegionBadgeCollectionView: UICollectionViewDataSource, UICol
         cell.bgImgView.image = model.getBadgeCardImage()
         cell.titleLabel.text = model.getBadgeRangeTitle()
         cell.subtitleLabel.text = model.getBadgeRankingTitle()
-        cell.iconView.jkr_setImage(with: URL(string: model.url.rq_40x40),
-                                   placeholder: "country_medal_icon_default".fa.image,
-                                   loadErrorPlaceholder: "country_medal_icon_default".fa.image,
-                                   options: .setImageWithFadeAnimation)
+        cell.iconView.kf.setImage(with: URL(string: model.url.rq_40x40),
+                                  placeholder: "country_medal_icon_default".jp.image,
+                                  options: [.transition(.fade(0.2))])
         return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        CountryRegionRankingBadgesView.show(on: viewController?.view, models: models, defaultIndex: indexPath.item)
+//        CountryRegionRankingBadgesView.show(on: viewController?.view, models: models, defaultIndex: indexPath.item)
     }
 }
 

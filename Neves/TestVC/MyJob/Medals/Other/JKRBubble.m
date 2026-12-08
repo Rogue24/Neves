@@ -1,15 +1,14 @@
 //
 //  JKRBubble.m
-//  Falla
+//  Neves_Example
 //
 //  Created by Howie on 2021/6/21.
 //
 
 #import "JKRBubble.h"
-#import <UIKit/UIKit.h>
+#import <Neves-Swift.h>
 #import <MJExtension/MJExtension.h>
 #import "JKRCSSSRemoteModel+Extension.h"
-#import "JKREnvironmentConfigManager.h"
 
 @implementation JKRBubble
 
@@ -89,13 +88,13 @@ MJCodingImplementation
     config.frameSize = CGSizeMake(frameWidth, frameHeight);
     config.duration = duration / 1000.0; // 服务器返回的是毫秒
     config.framesPerRow = framesPerRow;
-    if ([JKREnvironmentConfigManager layoutDirectionIsRightToLeft]) {
-        config.url = spriteAr;
-        config.eml_mirrorUrl = sprite;
-    } else {
-        config.url = sprite;
-        config.eml_mirrorUrl = spriteAr;
-    }
+//    if ([JKREnvironmentConfigManager layoutDirectionIsRightToLeft]) {
+//        config.url = spriteAr;
+//        config.eml_mirrorUrl = sprite;
+//    } else {
+//        config.url = sprite;
+//        config.eml_mirrorUrl = spriteAr;
+//    }
     return config;
     
 //    JKRCSSSRemoteModel *m = [[JKRCSSSRemoteModel alloc] init];
@@ -163,13 +162,13 @@ MJCodingImplementation
     
     NSString *sprite;
     NSString *spriteAr;
-    if ([JKREnvironmentConfigManager layoutDirectionIsRightToLeft]) {
-        sprite = mirrorUrl;
-        spriteAr = url;
-    } else {
-        sprite = url;
-        spriteAr = mirrorUrl;
-    }
+//    if ([JKREnvironmentConfigManager layoutDirectionIsRightToLeft]) {
+//        sprite = mirrorUrl;
+//        spriteAr = url;
+//    } else {
+//        sprite = url;
+//        spriteAr = mirrorUrl;
+//    }
     
     return @{
         @"duration": @((NSInteger)(config.duration * 1000.0)), // 服务器存放的是毫秒

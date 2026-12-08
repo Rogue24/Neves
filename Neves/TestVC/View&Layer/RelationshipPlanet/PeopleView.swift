@@ -83,14 +83,14 @@ class PeopleView: UIView {
         relBgView.frame = [relLevelIcon.frame.maxX + 5.px, y, relLabel.frame.width, relLabel.frame.height]
         infoView.addSubview(relBgView)
         
-        relNumIcon.frame = [relBgView.maxX + 10.px, y + HalfDiffValue(relH, relNumIconWH), relNumIconWH, relNumIconWH]
+        relNumIcon.frame = [relBgView.jp_maxX + 10.px, y + HalfDiffValue(relH, relNumIconWH), relNumIconWH, relNumIconWH]
         infoView.addSubview(relNumIcon)
         
         relNumLabel.font = .systemFont(ofSize: 12.px, weight: .medium)
         relNumLabel.text = "9999"
         relNumLabel.textColor = .init(white: 1, alpha: 0.5)
         relNumLabel.sizeToFit()
-        relNumLabel.frame = [relNumIcon.maxX + 4.px, y, relNumLabel.frame.width, relH]
+        relNumLabel.frame = [relNumIcon.jp_maxX + 4.px, y, relNumLabel.frame.width, relH]
         infoView.addSubview(relNumLabel)
     }
     

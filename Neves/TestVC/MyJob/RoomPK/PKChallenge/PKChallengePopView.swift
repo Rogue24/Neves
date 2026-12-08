@@ -9,7 +9,7 @@ import UIKit
 
 class PKChallengePopView: UIView, Penetrable {
     let foldView = UIView()
-    let challengeView = PKChallengeView.loadFromNib()
+    let challengeView = PKChallengeView.jp_loadFromNib()
     
     init() {
         super.init(frame: .zero)

@@ -53,7 +53,7 @@ class PKChallengeInviteView: UIView {
     
     @discardableResult
     static func show(on superview: UIView) -> PKChallengeInviteView {
-        let inviteView = PKChallengeInviteView.loadFromNib()
+        let inviteView = PKChallengeInviteView.jp_loadFromNib()
         
         superview.addSubview(inviteView)
         inviteView.snp.makeConstraints { make in

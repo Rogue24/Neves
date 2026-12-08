@@ -77,7 +77,7 @@ class CosmicExplorationPlayView: UIView {
 
 extension CosmicExplorationPlayView {
     static func show(on view: UIView) -> CosmicExplorationPlayView {
-        let playView = CosmicExplorationPlayView.loadFromNib()
+        let playView = CosmicExplorationPlayView.jp_loadFromNib()
 //        playView.frame = PortraitScreenBounds
 //        playView.layoutIfNeeded()
         view.addSubview(playView)

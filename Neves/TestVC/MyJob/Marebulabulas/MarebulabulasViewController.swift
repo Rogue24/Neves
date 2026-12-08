@@ -186,7 +186,7 @@ extension MarebulabulasViewController {
     }
     
     private func _setupOperationView() {
-        let y = lrcView.maxY
+        let y = lrcView.jp_maxY
         let h: CGFloat = PortraitScreenHeight - y - DiffTabBarH
         operationView = MarebulabulasOperationView(frame: [0, y, PortraitScreenWidth, h], type: type)
         view.addSubview(operationView)

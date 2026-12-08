@@ -357,6 +357,7 @@ internal enum Asset {
   internal static let quanziLevel8 = NevesImageAsset(name: "quanzi_level_8")
   internal static let quanziLevel9 = NevesImageAsset(name: "quanzi_level_9")
   internal static let quanziMingpaiHyd = NevesImageAsset(name: "quanzi_mingpai_hyd")
+  internal static let chatroomContributionRankingBg = NevesImageAsset(name: "chatroom_contribution_ranking_bg")
   internal static let fireBg = NevesImageAsset(name: "fire_bg")
   internal static let rocketListBanner1 = NevesImageAsset(name: "rocket_list_banner1")
   internal static let rocketListBanner2 = NevesImageAsset(name: "rocket_list_banner2")

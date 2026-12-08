@@ -387,7 +387,7 @@ extension CosmicExplorationBuyTicketView {
 extension CosmicExplorationBuyTicketView {
     @discardableResult
     static func show(on view: UIView) -> CosmicExplorationBuyTicketView {
-        let buyTicketView = CosmicExplorationBuyTicketView.loadFromNib()
+        let buyTicketView = CosmicExplorationBuyTicketView.jp_loadFromNib()
         buyTicketView.layer.backgroundColor = UIColor.rgb(0, 0, 0, a: 0).cgColor
 //        buyTicketView.frame = PortraitScreenBounds
 //        buyTicketView.layoutIfNeeded()

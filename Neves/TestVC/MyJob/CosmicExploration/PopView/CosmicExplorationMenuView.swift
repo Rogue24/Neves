@@ -25,7 +25,7 @@ class CosmicExplorationMenuView: UIView {
     
     @discardableResult
     static func show(withDelegate delegate: UIView & CosmicExplorationMenuViewDelegate) -> CosmicExplorationMenuView {
-        let menuView = CosmicExplorationMenuView.loadFromNib()
+        let menuView = CosmicExplorationMenuView.jp_loadFromNib()
         menuView.delegate = delegate
         delegate.addSubview(menuView)
         menuView.snp.makeConstraints { $0.edges.equalToSuperview() }

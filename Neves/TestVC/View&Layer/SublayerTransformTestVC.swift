@@ -20,9 +20,9 @@ class SublayerTransformTestVC: TestBaseViewController {
         super.viewDidLoad()
 
         slider.backgroundColor = .randomColor
-        slider.x = 16;
-        slider.width = PortraitScreenWidth - 32
-        slider.y = NavTopMargin + 30
+        slider.jp_x = 16;
+        slider.jp_width = PortraitScreenWidth - 32
+        slider.jp_y = NavTopMargin + 30
         slider.maximumValue = 1
         slider.minimumValue = 0
         slider.value = 0

@@ -14,6 +14,7 @@
 #import "EMLCountryRegionBadgeModel.h"
 #import "EMLMysteryInfo.h"
 #import "JKRMedalIconV2Model.h"
+#import "JKRIdentityLabelResource.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -264,6 +265,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 已点亮礼物图鉴数量
 @property (nonatomic, assign) NSInteger litAtlasCount;
+
+/// V9.18.0 新增外管身份标签
+@property (nonatomic, strong, nullable) JKRIdentityLabelResource *identityLabelResources;
 @end
 
 NS_ASSUME_NONNULL_END

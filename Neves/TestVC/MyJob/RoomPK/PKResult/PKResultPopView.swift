@@ -162,9 +162,9 @@ extension PKResultPopView {
         starCountLabel.textColor = .white
         starCountLabel.font = .systemFont(ofSize: 10)
         starCountLabel.sizeToFit()
-        starCountLabel.frame = [starIcon.maxX + 1.5, 0, starCountLabel.width, 14]
+        starCountLabel.frame = [starIcon.jp_maxX + 1.5, 0, starCountLabel.jp_width, 14]
         
-        let starView = GradientView(frame: [0, 0, starCountLabel.maxX + 4, 14])
+        let starView = GradientView(frame: [0, 0, starCountLabel.jp_maxX + 4, 14])
         starView.layer.cornerRadius = 7
         starView.layer.masksToBounds = true
         starView
@@ -181,9 +181,9 @@ extension PKResultPopView {
         addStarCountLabel.font = .systemFont(ofSize: 12)
         addStarCountLabel.sizeToFit()
         
-        let totalWidth = starView.width + 4 + addStarCountLabel.width
-        starView.origin = [HalfDiffValue(bgView.width, totalWidth), HalfDiffValue(bgView.height, starView.height)]
-        addStarCountLabel.origin = [starView.maxX + 4, HalfDiffValue(bgView.height, addStarCountLabel.height)]
+        let totalWidth = starView.jp_width + 4 + addStarCountLabel.jp_width
+        starView.jp_origin = [HalfDiffValue(bgView.jp_width, totalWidth), HalfDiffValue(bgView.jp_height, starView.jp_height)]
+        addStarCountLabel.jp_origin = [starView.jp_maxX + 4, HalfDiffValue(bgView.jp_height, addStarCountLabel.jp_height)]
         bgView.addSubview(starView)
         bgView.addSubview(addStarCountLabel)
         

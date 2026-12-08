@@ -36,7 +36,7 @@ class CosmicExplorationPrizeView: UIView {
         bgImgView.image = UIImage(named: "spaceship_victory_bg")
         contentView.addSubview(bgImgView)
         
-        let titleImgView = UIImageView(frame: [HalfDiffValue(contentView.width, 280.px), 10.px, 280.px, 34.px])
+        let titleImgView = UIImageView(frame: [HalfDiffValue(contentView.jp_width, 280.px), 10.px, 280.px, 34.px])
         titleImgView.image = UIImage(named: "space_victory_title")
         contentView.addSubview(titleImgView)
         

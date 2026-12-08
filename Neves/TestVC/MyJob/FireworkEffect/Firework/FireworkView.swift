@@ -17,8 +17,8 @@ class FireworkView: UIView {
     
     // MARK: - 私有属性
     fileprivate var itemView = UIView()
-    fileprivate var frontItem: FireworkItem = FireworkItem.loadFromNib()
-    fileprivate var backItem: FireworkItem = FireworkItem.loadFromNib()
+    fileprivate var frontItem: FireworkItem = FireworkItem.jp_loadFromNib()
+    fileprivate var backItem: FireworkItem = FireworkItem.jp_loadFromNib()
     
     // MARK: - 初始化&反初始化
     init() {

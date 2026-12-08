@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FunnyButton
 
 @available(iOS 15.0.0, *)
 class AwaitTestViewController: TestBaseViewController {
@@ -28,7 +29,7 @@ class AwaitTestViewController: TestBaseViewController {
         }()
         view.addSubview(btn)
         
-        imgView.y = btn.maxY + 20
+        imgView.jp_y = btn.jp_maxY + 20
         imgView.backgroundColor = .randomColor
         imgView.contentMode = .scaleAspectFit
         view.addSubview(imgView)
@@ -113,7 +114,7 @@ extension AwaitTestViewController {
             JPHUD.show()
             defer { JPHUD.dismiss() }
             
-            let size: CGSize = [self.imgView.width * ScreenScale, self.imgView.height * ScreenScale]
+            let size: CGSize = [self.imgView.jp_width * ScreenScale, self.imgView.jp_height * ScreenScale]
 
             guard let data = await requestImageData(size) else {
                 JPrint("获取数据失败")

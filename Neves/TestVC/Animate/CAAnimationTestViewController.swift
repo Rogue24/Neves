@@ -18,7 +18,7 @@ class CAAnimationTestViewController: TestBaseViewController {
         super.viewDidLoad()
         
         box.backgroundColor = .randomColor
-        box.size = [50, 50]
+        box.jp_size = [50, 50]
         box.center = [100, 200]
         view.addSubview(box)
         

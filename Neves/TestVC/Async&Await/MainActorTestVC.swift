@@ -87,7 +87,7 @@ class MainActorTestVC: TestBaseViewController {
     }
     
     func getImage() async -> UIImage? {
-        let size: CGSize = [imgView.width * ScreenScale, imgView.height * ScreenScale]
+        let size: CGSize = [imgView.jp_width * ScreenScale, imgView.jp_height * ScreenScale]
         let url = LoremPicsum.photoURL(size: size, randomId: Int.random(in: 1...1000))
         guard let (data, _) = try? await URLSession.shared.data(from: url) else { return nil }
         return UIImage(data: data)

@@ -345,8 +345,8 @@ extension MarebulabulasRecordControl {
                 self.recordImgView.transform = CGAffineTransform(scaleX: 1, y: 1)
                 self.recordImgView.alpha = 1
                 
-                self.recordView.centerX = centerX
-                self.reRecordView?.x = 0
+                self.recordView.jp_centerX = centerX
+                self.reRecordView?.jp_x = 0
             } completion: { _ in
                 
             }
@@ -365,8 +365,8 @@ extension MarebulabulasRecordControl {
             self.recordImgView.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
             self.recordImgView.alpha = 0
             
-            self.recordView.centerX = centerX
-            self.reRecordView?.centerX = centerX
+            self.recordView.jp_centerX = centerX
+            self.reRecordView?.jp_centerX = centerX
         } completion: { _ in
             self.recordImgView.image = UIImage(named: "record_btn_ing")
             

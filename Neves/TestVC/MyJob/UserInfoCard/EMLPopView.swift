@@ -1,6 +1,6 @@
 //
 //  EMLPopView.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2024/9/4.
 //
@@ -127,7 +127,7 @@ class EMLPopView: UIView {
         
         newCard.preShow()
         Asyncs.main {
-            _ = oldCard.close { [weak oldCard] in
+            _ = oldCard.close { [weak oldCard = oldCard] in
                 oldCard?.removeFromSuperview()
             }
             
@@ -195,78 +195,78 @@ class EMLPopView: UIView {
 }
 
 // MARK: - For OC
-extension EMLPopView {
-    @objc static func showHofIdentityCard(models: [EMLHofIdentityModel]) {
-        guard models.count > 0, let window = UIApplication.fa_window else { return }
-        guard let idCard = EMLHofIdentityCard(models: models) else { return }
-        show(card: idCard, on: window)
-    }
-    
-    @objc static func showHighlightGiftCard(models: [HighlightGiftModel]) {
-        guard models.count > 0, let window = UIApplication.fa_window else { return }
-        guard let giftCard = HighlightGiftCard(models: models) else { return }
-        show(card: giftCard, on: window)
-    }
-    
-    // 告白礼物
-    @objc static func showConfessionCard(models: [ConfessionGiftModel]) {
-        guard models.count > 0, let window = UIApplication.fa_window else { return }
-        guard let giftCard = ConfessionCard(models: models) else { return }
-        show(card: giftCard, on: window)
-    }
-    
-    @objc static func showNotifiSettingCardIfNeeded() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { (status, err) in
-            guard !status else { return }
-            
-            // 当前时间的时间戳
-            let nowTimeInt = Int(Date().timeIntervalSince1970)
-            
-            guard let saveDict = UserDefaults.standard.fa.dictionary(forKey: .NotifiSettingReminderTime),
-                  let saveNumber = saveDict["number"] as? Int,
-                  let saveTimeInt = saveDict["timeStamp"] as? Int
-            else {
-                Asyncs.main {
-                    guard let window = UIApplication.fa_window else { return }
-                    let nsCard = NotifiSettingCard(reminderDic: ["number": 3, "timeStamp": nowTimeInt])
-                    show(card: nsCard, on: window)
-                }
-                return
-            }
-            
-//            let isTest = JKREnvironmentConfigManager.isTestEnvironment()
-            let leastTimeInt: Int
-            switch saveNumber {
-            case 3:
-                leastTimeInt = 259200
-//                leastTimeInt = isTest ? 180 : 259200
-            case 7:
-                leastTimeInt = 604800
-//                leastTimeInt = isTest ? 420 : 604800
-            default:
-                return
-            }
-            
-            let diffTimeInt = nowTimeInt - saveTimeInt
-            guard diffTimeInt > leastTimeInt else { return }
-            
-            Asyncs.main {
-                guard let window = UIApplication.fa_window else { return }
-                let nsCard = NotifiSettingCard(reminderDic: ["number": 7, "timeStamp": nowTimeInt])
-                show(card: nsCard, on: window)
-            }
-        }
-    }
-    
-    @objc static func showUserHomePageGuideCard() {
-        guard let window = UIApplication.fa_window else { return }
-        let card = UserHomePageGuideCard()
-        show(card: card, bgColor: .clear, on: window)
-    }
-    
-    @objc static func showNobilityOpenedSuccessfullyCard(_ nobilityUserInfo: JKRNobilityUserInfo, on view: UIView?) {
-        guard let view = view ?? UIApplication.fa_window else { return }
-        let card = NobilityOpenedSuccessfullyCard(nobilityUserInfo)
-        show(card: card, bgBlur: UIBlurEffect(style: .dark), on: view)
-    }
-}
+//extension EMLPopView {
+//    @objc static func showHofIdentityCard(models: [EMLHofIdentityModel]) {
+//        guard models.count > 0, let window = UIApplication.fa_window else { return }
+//        guard let idCard = EMLHofIdentityCard(models: models) else { return }
+//        show(card: idCard, on: window)
+//    }
+//    
+//    @objc static func showHighlightGiftCard(models: [HighlightGiftModel]) {
+//        guard models.count > 0, let window = UIApplication.fa_window else { return }
+//        guard let giftCard = HighlightGiftCard(models: models) else { return }
+//        show(card: giftCard, on: window)
+//    }
+//    
+//    // 告白礼物
+//    @objc static func showConfessionCard(models: [ConfessionGiftModel]) {
+//        guard models.count > 0, let window = UIApplication.fa_window else { return }
+//        guard let giftCard = ConfessionCard(models: models) else { return }
+//        show(card: giftCard, on: window)
+//    }
+//    
+//    @objc static func showNotifiSettingCardIfNeeded() {
+//        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { (status, err) in
+//            guard !status else { return }
+//            
+//            // 当前时间的时间戳
+//            let nowTimeInt = Int(Date().timeIntervalSince1970)
+//            
+//            guard let saveDict = UserDefaults.standard.fa.dictionary(forKey: .NotifiSettingReminderTime),
+//                  let saveNumber = saveDict["number"] as? Int,
+//                  let saveTimeInt = saveDict["timeStamp"] as? Int
+//            else {
+//                Asyncs.main {
+//                    guard let window = UIApplication.fa_window else { return }
+//                    let nsCard = NotifiSettingCard(reminderDic: ["number": 3, "timeStamp": nowTimeInt])
+//                    show(card: nsCard, on: window)
+//                }
+//                return
+//            }
+//            
+////            let isTest = JKREnvironmentConfigManager.isTestEnvironment()
+//            let leastTimeInt: Int
+//            switch saveNumber {
+//            case 3:
+//                leastTimeInt = 259200
+////                leastTimeInt = isTest ? 180 : 259200
+//            case 7:
+//                leastTimeInt = 604800
+////                leastTimeInt = isTest ? 420 : 604800
+//            default:
+//                return
+//            }
+//            
+//            let diffTimeInt = nowTimeInt - saveTimeInt
+//            guard diffTimeInt > leastTimeInt else { return }
+//            
+//            Asyncs.main {
+//                guard let window = UIApplication.fa_window else { return }
+//                let nsCard = NotifiSettingCard(reminderDic: ["number": 7, "timeStamp": nowTimeInt])
+//                show(card: nsCard, on: window)
+//            }
+//        }
+//    }
+//    
+//    @objc static func showUserHomePageGuideCard() {
+//        guard let window = UIApplication.fa_window else { return }
+//        let card = UserHomePageGuideCard()
+//        show(card: card, bgColor: .clear, on: window)
+//    }
+//    
+//    @objc static func showNobilityOpenedSuccessfullyCard(_ nobilityUserInfo: JKRNobilityUserInfo, on view: UIView?) {
+//        guard let view = view ?? UIApplication.fa_window else { return }
+//        let card = NobilityOpenedSuccessfullyCard(nobilityUserInfo)
+//        show(card: card, bgBlur: UIBlurEffect(style: .dark), on: view)
+//    }
+//}

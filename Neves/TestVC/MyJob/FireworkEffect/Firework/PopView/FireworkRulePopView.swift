@@ -38,7 +38,7 @@ class FireworkRulePopView: UIView {
     class func show(onView view: UIView? = nil, _ showHandle: (() -> Void)?, closeHandle: (() -> Void)?) {
         guard let superview = view ?? UIApplication.shared.keyWindow else { return }
         
-        let popView = Self.loadFromNib()
+        let popView = Self.jp_loadFromNib()
         superview.addSubview(popView)
         popView.snp.makeConstraints { $0.edges.equalToSuperview() }
         

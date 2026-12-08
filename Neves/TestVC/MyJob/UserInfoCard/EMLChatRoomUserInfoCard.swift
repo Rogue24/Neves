@@ -1,18 +1,21 @@
 //
 //  EMLChatRoomUserInfoCard.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2025/6/6.
 //
 
 import UIKit
 import SnapKit
+import Kingfisher
 import SVGAPlayer_Optimized
 
 class EMLChatRoomUserInfoCard: EMLPopCard {
     let uid: Int
     let isMe: Bool
     private(set) var userInfo: UserInfo?
+    
+    private var avatarURL: URL? = nil
     
     private static let avatarWH: CGFloat = 64.px
     private static let topViewH: CGFloat = 40.px
@@ -67,10 +70,10 @@ class EMLChatRoomUserInfoCard: EMLPopCard {
     private var visualView: SVGAExImageView?
     
     // ====================================================
-    private let avatarView = YYAnimatedImageView()
+    private let avatarView = AnimatedImageView()
     private let headwearView = HeadwearView()
     private var nobilityIconView: UIImageView?
-    private var cpAvatarView: YYAnimatedImageView?
+    private var cpAvatarView: AnimatedImageView?
     private var ringSvgaPlayer: RingerFXPlayer?
     
     // ====================================================
@@ -79,7 +82,7 @@ class EMLChatRoomUserInfoCard: EMLPopCard {
     
     init(uid: Int, isMystery: Bool) {
         self.uid = uid
-        self.isMe = uid == (JKRUserManager.shared().user?.uid ?? 0)
+        self.isMe = uid == 101610
         self.isMystery = isMystery
         super.init(frame: .zero)
         clipsToBounds = false
@@ -107,7 +110,7 @@ class EMLChatRoomUserInfoCard: EMLPopCard {
     }
     
     deinit {
-        EML_DebugLog("EMLChatRoomUserInfoCard 死！", String(format: "%p", self))
+        JPrint("EMLChatRoomUserInfoCard 死！", String(format: "%p", self))
     }
     
     override func putOn(_ container: UIView) {
@@ -169,43 +172,43 @@ private extension EMLChatRoomUserInfoCard {
 // MARK: - 数据处理
 private extension EMLChatRoomUserInfoCard {
     func fetchUserInfo() {
-        let params: [AnyHashable : Any] = [
-            "gid": CrShared.gid,
-            "uid": uid,
-            "isMystery": isMystery,
-        ]
-        JKRNetWorkManager.share().jkr_sendApi(withUrl: "/api/group/user/info", params: params) { [weak self] returnValue in
-            guard let self, let dict = returnValue as? [String: Any],
-                  let userInfo = UserInfo.mj_object(withKeyValues: dict) else { return }
-            
-            if self.isMystery, (JKRUserManager.shared().user?.hasMysteryInfoPower ?? false) == false {
-                // JP_Test：神秘人调试ing
-//                if self.uid == 101610 {
+//        let params: [AnyHashable : Any] = [
+//            "gid": CrShared.gid,
+//            "uid": uid,
+//            "isMystery": isMystery,
+//        ]
+//        JKRNetWorkManager.share().jkr_sendApi(withUrl: "/api/group/user/info", params: params) { [weak self] returnValue in
+//            guard let self, let dict = returnValue as? [String: Any],
+//                  let userInfo = UserInfo.mj_object(withKeyValues: dict) else { return }
+//            
+//            if self.isMystery, (JKRUserManager.shared().user?.hasMysteryInfoPower ?? false) == false {
+//                // JP_Test：神秘人调试ing
+////                if self.uid == 101610 {
+////                    let dataCardSkin = userInfo.dataCardSkin ?? CardSkin()
+////                    dataCardSkin.svga = "https://falla-res1.resygg.com/mystery/mystery_data_card.svga"
+////                    dataCardSkin.borderColor = "#CC3AFF"
+////                    dataCardSkin.gradientColor = ["#FFFFFF", "#F5D4FE"]
+////                    dataCardSkin.bgImage = "https://res-g.resygg.com/awss3_3169122_1725950235659808984_601631323.png"
+////                    userInfo.dataCardSkin = dataCardSkin
+////                    self.updateUserInfo(userInfo)
+////                    return
+////                }
+//                
+//                if let mysteryInfo = dict["mysteryInfo"] as? [String: Any], let mysteryDataCardSkin = mysteryInfo["mysteryDataCardSkin"] as? [String: Any] {
 //                    let dataCardSkin = userInfo.dataCardSkin ?? CardSkin()
-//                    dataCardSkin.svga = "https://falla-res1.resygg.com/mystery/mystery_data_card.svga"
-//                    dataCardSkin.borderColor = "#CC3AFF"
-//                    dataCardSkin.gradientColor = ["#FFFFFF", "#F5D4FE"]
-//                    dataCardSkin.bgImage = "https://res-g.resygg.com/awss3_3169122_1725950235659808984_601631323.png"
+//                    dataCardSkin.svga = mysteryDataCardSkin["svga"] as? String ?? ""
+//                    dataCardSkin.topImage = mysteryDataCardSkin["topImage"] as? String ?? ""
+//                    dataCardSkin.borderColor = mysteryDataCardSkin["borderColor"] as? String ?? ""
+//                    dataCardSkin.gradientColor = mysteryDataCardSkin["gradientColor"] as? [String] ?? []
+//                    dataCardSkin.bgImage = mysteryDataCardSkin["bgImage"] as? String ?? ""
 //                    userInfo.dataCardSkin = dataCardSkin
-//                    self.updateUserInfo(userInfo)
-//                    return
 //                }
-                
-                if let mysteryInfo = dict["mysteryInfo"] as? [String: Any], let mysteryDataCardSkin = mysteryInfo["mysteryDataCardSkin"] as? [String: Any] {
-                    let dataCardSkin = userInfo.dataCardSkin ?? CardSkin()
-                    dataCardSkin.svga = mysteryDataCardSkin["svga"] as? String ?? ""
-                    dataCardSkin.topImage = mysteryDataCardSkin["topImage"] as? String ?? ""
-                    dataCardSkin.borderColor = mysteryDataCardSkin["borderColor"] as? String ?? ""
-                    dataCardSkin.gradientColor = mysteryDataCardSkin["gradientColor"] as? [String] ?? []
-                    dataCardSkin.bgImage = mysteryDataCardSkin["bgImage"] as? String ?? ""
-                    userInfo.dataCardSkin = dataCardSkin
-                }
-            } else {
-                self.isMystery = false
-            }
-            
-            self.updateUserInfo(userInfo)
-        } failure: { _ in } cancel: {}
+//            } else {
+//                self.isMystery = false
+//            }
+//            
+//            self.updateUserInfo(userInfo)
+//        } failure: { _ in } cancel: {}
     }
     
     func updateUserInfo(_ userInfo: UserInfo) {
@@ -320,7 +323,7 @@ private extension EMLChatRoomUserInfoCard {
         }
         
         if userInfo.cpUid > 0, let cpRingInfo = userInfo.cpRingInfo, cpRingInfo.ringId > 0 {
-            let cpAvatarView = YYAnimatedImageView()
+            let cpAvatarView = AnimatedImageView()
             cpAvatarView.image = "header_no".jp.image
             cpAvatarView.layer.cornerRadius = 20.px
             cpAvatarView.layer.borderColor = .rgb(255, 255, 255)
@@ -391,7 +394,7 @@ private extension EMLChatRoomUserInfoCard {
             voiceBtn.tintColor = .clear
             voiceBtn.setImage("chatroom_userinfo_card_voice_open".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
             voiceBtn.setImage("chatroom_userinfo_card_voice_close".jp.image?.withRenderingMode(.alwaysOriginal), for: .selected)
-            voiceBtn.isSelected = JKRAgoraManager.shared().jkr_userIsBan(userInfo.uid)
+            voiceBtn.isSelected = false//JKRAgoraManager.shared().jkr_userIsBan(userInfo.uid)
             voiceBtn.addTarget(self, action: #selector(voiceAction(_:)), for: .touchUpInside)
             topView.addSubview(voiceBtn)
             voiceBtn.snp.makeConstraints { make in
@@ -485,7 +488,7 @@ private extension EMLChatRoomUserInfoCard {
         if let signature = userInfo.signature, !signature.isEmpty {
             signatureLabel.text = signature
         } else {
-            signatureLabel.text = "str_user_center_descr_empty".jp.localized
+            signatureLabel.text = "这个人有点懒什么都没留下..."
         }
     }
     
@@ -493,101 +496,101 @@ private extension EMLChatRoomUserInfoCard {
     func setupManageView(_ userInfo: UserInfo) {
         var manageBtns: [UIButton] = []
         
-        if isMe, userInfo.isInSeat { // 本人，且在座位上
-            // 下麦
-            let downMicBtn = UIButton(type: .system)
-            downMicBtn.setImage("chatroom_userinfo_card_kick_down".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-            downMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
-            manageBtns.append(downMicBtn)
-            
-            if !userInfo.isSeatMute { // 麦位是否打开麦克风
-                // 开/闭麦
-                let toggleMuteBtn = UIButton(type: .system)
-                let image: UIImage?
-                if userInfo.isMicOpen {
-                    if JKRAgoraManager.shared().noPermission {
-                        image = "chatroom_userinfo_card_no_sound_banned".jp.image
-                    } else {
-                        image = "chatroom_userinfo_card_no_sound".jp.image
-                    }
-                } else {
-                    image = "chatroom_userinfo_card_no_sound_banned".jp.image
-                }
-                toggleMuteBtn.setImage(image?.withRenderingMode(.alwaysOriginal), for: .normal)
-                toggleMuteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
-                manageBtns.append(toggleMuteBtn)
-            }
-        }
-        else if !isMe, let roomInfo = CrShared.baseRoomInfo { // 非本人
-            let adminPower = ChatRoomGroupPower.admin // 3
-            let myPower = roomInfo.groupPower
-            let targetPower = userInfo.groupPower
-            
-            var isManageable = false
-            if myPower.rawValue > adminPower.rawValue {
-                isManageable = true
-            } else if myPower == adminPower { // 管理员
-                if myPower.rawValue > targetPower.rawValue {
-                    isManageable = true
-                } else if myPower == targetPower {
-                    isManageable = roomInfo.groupSubPower.rawValue > userInfo.groupSubPower.rawValue
-                }
-            }
-            
-            if isManageable {
-                // 设置权限
-                let manageBtn = UIButton(type: .system)
-                manageBtn.setImage("chatroom_userinfo_card_manage".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-                manageBtn.addTarget(self, action: #selector(manageAction), for: .touchUpInside)
-                manageBtns.append(manageBtn)
-            }
-            
-            var isNeedOther = isManageable
-            // 外管可以对非房主有其他操作（除设置权限）
-            if !isNeedOther, targetPower != .owner, userInfo.hasForbidPower {
-                isNeedOther = true
-            }
-            
-            if isNeedOther {
-                // 上/下麦
-                let upOrDownMicBtn = UIButton(type: .system)
-                let upOrDownMicImage: UIImage?
-                if userInfo.isInSeat {
-                    upOrDownMicImage = "chatroom_userinfo_card_kick_down".jp.image
-                } else {
-                    upOrDownMicImage = "chatroom_userinfo_card_invite_up".jp.image
-                }
-                upOrDownMicBtn.setImage(upOrDownMicImage?.withRenderingMode(.alwaysOriginal), for: .normal)
-                upOrDownMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
-                manageBtns.append(upOrDownMicBtn)
-                
-                // 闭麦（用户在座位上+座位开麦+用户开麦）
-                if userInfo.isInSeat, !userInfo.isSeatMute, userInfo.isMicOpen {
-                    let muteBtn = UIButton(type: .system)
-                    muteBtn.setImage("chatroom_userinfo_card_no_sound".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-                    muteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
-                    manageBtns.append(muteBtn)
-                }
-                
-                // 禁言
-                let forbidBtn = UIButton(type: .system)
-                let forbidImage: UIImage?
-                if userInfo.isForbidMsg {
-                    forbidImage = "chatroom_userinfo_card_no_messages_banned".jp.image
-                } else {
-                    forbidImage = "chatroom_userinfo_card_no_messages".jp.image
-                }
-                forbidBtn.setImage(forbidImage?.withRenderingMode(.alwaysOriginal), for: .normal)
-                forbidBtn.addTarget(self, action: #selector(forbidAction), for: .touchUpInside)
-                manageBtns.append(forbidBtn)
-                
-                // 踢出
-                let kickoutBtn = UIButton(type: .system)
-                kickoutBtn.setImage("chatroom_userinfo_card_kick_out".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
-                kickoutBtn.addTarget(self, action: #selector(kickoutAction), for: .touchUpInside)
-                manageBtns.append(kickoutBtn)
-            }
-        }
+//        if isMe, userInfo.isInSeat { // 本人，且在座位上
+//            // 下麦
+//            let downMicBtn = UIButton(type: .system)
+//            downMicBtn.setImage("chatroom_userinfo_card_kick_down".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+//            downMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
+//            manageBtns.append(downMicBtn)
+//            
+//            if !userInfo.isSeatMute { // 麦位是否打开麦克风
+//                // 开/闭麦
+//                let toggleMuteBtn = UIButton(type: .system)
+//                let image: UIImage?
+//                if userInfo.isMicOpen {
+//                    if JKRAgoraManager.shared().noPermission {
+//                        image = "chatroom_userinfo_card_no_sound_banned".jp.image
+//                    } else {
+//                        image = "chatroom_userinfo_card_no_sound".jp.image
+//                    }
+//                } else {
+//                    image = "chatroom_userinfo_card_no_sound_banned".jp.image
+//                }
+//                toggleMuteBtn.setImage(image?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                toggleMuteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
+//                manageBtns.append(toggleMuteBtn)
+//            }
+//        }
+//        else if !isMe, let roomInfo = CrShared.baseRoomInfo { // 非本人
+//            let adminPower = ChatRoomGroupPower.admin // 3
+//            let myPower = roomInfo.groupPower
+//            let targetPower = userInfo.groupPower
+//            
+//            var isManageable = false
+//            if myPower.rawValue > adminPower.rawValue {
+//                isManageable = true
+//            } else if myPower == adminPower { // 管理员
+//                if myPower.rawValue > targetPower.rawValue {
+//                    isManageable = true
+//                } else if myPower == targetPower {
+//                    isManageable = roomInfo.groupSubPower.rawValue > userInfo.groupSubPower.rawValue
+//                }
+//            }
+//            
+//            if isManageable {
+//                // 设置权限
+//                let manageBtn = UIButton(type: .system)
+//                manageBtn.setImage("chatroom_userinfo_card_manage".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                manageBtn.addTarget(self, action: #selector(manageAction), for: .touchUpInside)
+//                manageBtns.append(manageBtn)
+//            }
+//            
+//            var isNeedOther = isManageable
+//            // 外管可以对非房主有其他操作（除设置权限）
+//            if !isNeedOther, targetPower != .owner, userInfo.hasForbidPower {
+//                isNeedOther = true
+//            }
+//            
+//            if isNeedOther {
+//                // 上/下麦
+//                let upOrDownMicBtn = UIButton(type: .system)
+//                let upOrDownMicImage: UIImage?
+//                if userInfo.isInSeat {
+//                    upOrDownMicImage = "chatroom_userinfo_card_kick_down".jp.image
+//                } else {
+//                    upOrDownMicImage = "chatroom_userinfo_card_invite_up".jp.image
+//                }
+//                upOrDownMicBtn.setImage(upOrDownMicImage?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                upOrDownMicBtn.addTarget(self, action: #selector(upOrDownMicAction), for: .touchUpInside)
+//                manageBtns.append(upOrDownMicBtn)
+//                
+//                // 闭麦（用户在座位上+座位开麦+用户开麦）
+//                if userInfo.isInSeat, !userInfo.isSeatMute, userInfo.isMicOpen {
+//                    let muteBtn = UIButton(type: .system)
+//                    muteBtn.setImage("chatroom_userinfo_card_no_sound".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                    muteBtn.addTarget(self, action: #selector(toggleMuteAction), for: .touchUpInside)
+//                    manageBtns.append(muteBtn)
+//                }
+//                
+//                // 禁言
+//                let forbidBtn = UIButton(type: .system)
+//                let forbidImage: UIImage?
+//                if userInfo.isForbidMsg {
+//                    forbidImage = "chatroom_userinfo_card_no_messages_banned".jp.image
+//                } else {
+//                    forbidImage = "chatroom_userinfo_card_no_messages".jp.image
+//                }
+//                forbidBtn.setImage(forbidImage?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                forbidBtn.addTarget(self, action: #selector(forbidAction), for: .touchUpInside)
+//                manageBtns.append(forbidBtn)
+//                
+//                // 踢出
+//                let kickoutBtn = UIButton(type: .system)
+//                kickoutBtn.setImage("chatroom_userinfo_card_kick_out".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
+//                kickoutBtn.addTarget(self, action: #selector(kickoutAction), for: .touchUpInside)
+//                manageBtns.append(kickoutBtn)
+//            }
+//        }
         
         guard manageBtns.count > 0 else { return }
         
@@ -662,7 +665,7 @@ private extension EMLChatRoomUserInfoCard {
         let sendGiftBtn = CustomLayoutButton(type: .system)
         sendGiftBtn.titleLabel?.font = font
         sendGiftBtn.setTitleColor(titleColor, for: .normal)
-        sendGiftBtn.setTitle("send_gift".jp.localized, for: .normal)
+        sendGiftBtn.setTitle("送礼", for: .normal)
         sendGiftBtn.setImage("chatroom_userinfo_card_gift".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
         sendGiftBtn.rtl_refWidth = Self.contentW
         sendGiftBtn.rtl_frame = [0, btnY, btnW, btnH]
@@ -677,7 +680,7 @@ private extension EMLChatRoomUserInfoCard {
         let homePageBtn = CustomLayoutButton(type: .system)
         homePageBtn.titleLabel?.font = font
         homePageBtn.setTitleColor(titleColor, for: .normal)
-        homePageBtn.setTitle("user_home".jp.localized, for: .normal)
+        homePageBtn.setTitle("主页", for: .normal)
         homePageBtn.setImage("chatroom_userinfo_card_homepage".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
         homePageBtn.rtl_refWidth = Self.contentW
         homePageBtn.rtl_frame = [btnW, btnY, btnW, btnH]
@@ -700,12 +703,12 @@ private extension EMLChatRoomUserInfoCard {
         if userInfo.isFriend {
             sendMsgBtn.titleLabel?.font = .systemFont(ofSize: 12.px, weight: .bold)
             sendMsgBtn.setTitleColor(.rgb(0, 201, 163), for: .normal)
-            sendMsgBtn.setTitle("str_main_message_title1".jp.localized, for: .normal)
+            sendMsgBtn.setTitle("消息", for: .normal)
             sendMsgBtn.setImage("chatroom_userinfo_card_send_message".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
         } else {
             sendMsgBtn.titleLabel?.font = .systemFont(ofSize: 12.px, weight: .regular)
             sendMsgBtn.setTitleColor(.rgb(51, 51, 51), for: .normal)
-            sendMsgBtn.setTitle("str_user_center_add_friends".jp.localized, for: .normal)
+            sendMsgBtn.setTitle("添加好友", for: .normal)
             sendMsgBtn.setImage("chatroom_userinfo_card_add_friend".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
         }
         
@@ -772,7 +775,7 @@ private extension EMLChatRoomUserInfoCard {
             voiceBtn.tintColor = .clear
             voiceBtn.setImage("chatroom_userinfo_card_voice_open".jp.image?.withRenderingMode(.alwaysOriginal), for: .normal)
             voiceBtn.setImage("chatroom_userinfo_card_voice_close".jp.image?.withRenderingMode(.alwaysOriginal), for: .selected)
-            voiceBtn.isSelected = JKRAgoraManager.shared().jkr_userIsBan(userInfo.uid)
+            voiceBtn.isSelected = false//JKRAgoraManager.shared().jkr_userIsBan(userInfo.uid)
             voiceBtn.addTarget(self, action: #selector(voiceAction(_:)), for: .touchUpInside)
             mysteryView.addSubview(voiceBtn)
             voiceBtn.snp.makeConstraints { make in
@@ -807,10 +810,7 @@ private extension EMLChatRoomUserInfoCard {
                 make.width.height.equalTo(18.px)
             }
             let url = URL(string: medalUrl.rq_20x20)
-            mysteryIconView.jkr_setImage(with: url,
-                                         placeholder: nil,
-                                         loadErrorPlaceholder: nil,
-                                         options: .setImageWithFadeAnimation)
+            mysteryIconView.kf.setImage(with: url, options: [.transition(.fade(0.2))])
         }
         
         // v9.13.0：神秘人不再显示房间贡献排名
@@ -831,7 +831,7 @@ private extension EMLChatRoomUserInfoCard {
         label.font = .systemFont(ofSize: 17.px, weight: .medium)
         label.textAlignment = .center
         label.textColor = .rgb(27, 18, 49)
-        label.text = FallaLocalized.str_mysterious_using.string
+        label.text = "已开启神秘人特权"
         mysteryView.addSubview(label)
         label.snp.makeConstraints { make in
             make.top.equalTo(identityView.snp.bottom)
@@ -868,11 +868,11 @@ private extension EMLChatRoomUserInfoCard {
                     let toggleMuteBtn = UIButton(type: .system)
                     let image: UIImage?
                     if userInfo.isMicOpen {
-                        if JKRAgoraManager.shared().noPermission {
-                            image = "chatroom_userinfo_card_no_sound_banned".jp.image
-                        } else {
+//                        if JKRAgoraManager.shared().noPermission {
+//                            image = "chatroom_userinfo_card_no_sound_banned".jp.image
+//                        } else {
                             image = "chatroom_userinfo_card_no_sound".jp.image
-                        }
+//                        }
                     } else {
                         image = "chatroom_userinfo_card_no_sound_banned".jp.image
                     }
@@ -893,8 +893,9 @@ private extension EMLChatRoomUserInfoCard {
         detailBtn.layer.masksToBounds = true
         detailBtn.scale = 0.975
         detailBtn.viewTouchUpInside = { [weak self] _ in
-            UIViewController.fa_topMostNavCtr?.pushViewController(FLMysteriousController(), animated: true)
-            self?.closeHandler?(false)
+            guard let self else { return }
+            self.jp.topNavCtr?.pushViewController(TestBaseViewController(), animated: true)
+            self.closeHandler?(false)
         }
         mysteryView.addSubview(detailBtn)
         detailBtn.snp.makeConstraints { make in
@@ -916,7 +917,7 @@ private extension EMLChatRoomUserInfoCard {
         let detailLabel = UILabel()
         detailLabel.font = .systemFont(ofSize: 18.px, weight: .bold)
         detailLabel.textColor = .white
-        detailLabel.text = "check_detail".jp.localized
+        detailLabel.text = "查看详情"
         detailBtn.addSubview(detailLabel)
         detailLabel.snp.makeConstraints { make in
             make.center.equalToSuperview()
@@ -924,7 +925,7 @@ private extension EMLChatRoomUserInfoCard {
         
         if isNeedSendGift {
             let sendGiftBtn = UIButton(type: .system)
-            let attTitle = NSAttributedString(string: "send_gift".jp.localized, attributes: [
+            let attTitle = NSAttributedString(string: "送礼", attributes: [
                 .font: UIFont.systemFont(ofSize: 13.px, weight: .medium),
                 .foregroundColor: UIColor.rgb(144, 99, 181),
                 .underlineStyle: NSUnderlineStyle.single.rawValue, // 改这里：single / thick / double
@@ -951,15 +952,40 @@ private extension EMLChatRoomUserInfoCard {
         } else {
             avatarurl = userInfo.avatarurl
         }
-        guard let avatarurl else { return }
-        avatarView.jkr_setImage(with: URL(string: avatarurl.rq_100x100),
-                                placeholder: avatarView.image,
-                                options: .avoidSetImage) { [weak self] image, _, _, kUrl, isCancelled in
-            if isCancelled { return }
-            guard let self else { return }
-            guard let imageURL = self.avatarView.imageURL, imageURL == kUrl else { return }
-            self.avatarView.image = image ?? "header_no".jp.image
-            self.avatarView.jp.addFade(duration: 0.2)
+        guard let avatarurl, let url = URL(string: avatarurl.rq_100x100) else { return }
+        avatarURL = url
+        KingfisherManager.shared.retrieveImage(with: url) { [weak self] result in
+            let image: UIImage?
+            switch result {
+            case let .success(value):
+                image = value.image
+            case let .failure(error):
+//                switch error {
+//                case .requestError(let reason):
+//                    switch reason {
+//                    case .taskCancelled:
+//                        print("网络下载任务被取消")
+//                    case .asyncTaskContextCancelled:
+//                        print("Async/Await 上下文被取消")
+//                    case .dataProviderCancelled:
+//                        print("自定义 DataProvider 被取消")
+//                    default:
+//                        print("其他 Request 错误")
+//                    }
+//                default:
+//                    print("非请求引发的其他错误")
+//                }
+                if error.isTaskCancelled {
+                    print("图片请求被主动取消了")
+                    return
+                }
+                image = nil
+            }
+            Task { @MainActor [weak self] in
+                guard let self, let avatarURL = self.avatarURL, avatarURL == url else { return }
+                self.avatarView.image = image ?? "header_no".jp.image
+                self.avatarView.jp.addFade(duration: 0.2)
+            }
         }
     }
     
@@ -988,10 +1014,24 @@ private extension EMLChatRoomUserInfoCard {
         
         if userInfo.groupPower.rawValue >= ChatRoomGroupPower.member.rawValue {
             let powerIconView = UIImageView()
-            powerIconView.image = UIImage.jkr_getGroupPowerImage(with: userInfo.groupPower, groupSubPower: userInfo.groupSubPower)
             identityView.addArrangedSubview(powerIconView)
             powerIconView.snp.makeConstraints { make in
                 make.width.height.equalTo(14.px)
+            }
+            switch userInfo.groupPower {
+            case .member: // 成员
+                powerIconView.image = "chatroom_power_2".jp.image
+            case .admin:
+                switch userInfo.groupSubPower {
+                case .`super`: // 超管
+                    powerIconView.image = "chatroom_power_350".jp.image
+                default: // 管理员或其他管理员子权限
+                    powerIconView.image = "chatroom_power_3".jp.image
+                }
+            case .owner: // 房主
+                powerIconView.image = "chatroom_power_4".jp.image
+            default: // 游客
+                powerIconView.image = "chatroom_power_1".jp.image
             }
         }
         
@@ -999,20 +1039,21 @@ private extension EMLChatRoomUserInfoCard {
         let identityIconW = userInfo.identityLabelResources?.weight ?? 0
         let identityIconH = userInfo.identityLabelResources?.height ?? 0
         let identityUrl = userInfo.identityLabelResources?.resourceUrl ?? ""
-        
-        if identityIconW.isNaN == false && identityIconH.isNaN == false && identityIconW > 0 && identityIconH > 0 && identityUrl.count > 0 {
+        if identityIconW > 0, identityIconH > 0, !identityUrl.isEmpty {
             let identityIconView = UIImageView()
             identityView.addArrangedSubview(identityIconView)
-            
-            let showWidth = 20 * (identityIconW / identityIconH)
+            let width = 20.px * (identityIconW / identityIconH)
             identityIconView.snp.makeConstraints { make in
                 make.height.equalTo(20.px)
-                make.width.equalTo(showWidth.px)
+                make.width.equalTo(width)
             }
-            identityIconView.jkr_setImage(with: URL.init(string: identityUrl))
+            identityIconView.kf.setImage(
+                with: URL(string: identityUrl),
+                options: [.transition(.fade(0.2))]
+            )
         }
         
-        let contribRanking = CrShared.contrib_ranking(uid)
+        let contribRanking = Int.random(in: 0...10) //CrShared.contrib_ranking(uid)
         if contribRanking > 0 {
             let contribLabel = ContributionRankingLabel(height: 14.px)
             let labelWH = contribLabel.frame.size
@@ -1087,7 +1128,11 @@ private extension EMLChatRoomUserInfoCard {
                 make.width.equalTo(34.px)
                 make.height.equalTo(14.px)
             }
-            wealthIconView.jkr_setWealthLvImage(withWealthLv: userInfo.wealthlv)
+            let wealthlv = min(270, userInfo.wealthlv)
+            wealthIconView.image = "wealth_icon_lv_\(wealthlv)".jp.image
+            if wealthlv > 200 {
+                wealthIconView.startSweep()
+            }
         }
         
         if userInfo.charmlv > 0 {
@@ -1099,7 +1144,11 @@ private extension EMLChatRoomUserInfoCard {
                 make.width.equalTo(34.px)
                 make.height.equalTo(14.px)
             }
-            charmIconView.jkr_setCharmLvImage(withCharmLv: userInfo.charmlv)
+            let charmlv = min(270, userInfo.charmlv)
+            charmIconView.image = "charm_icon_lv_\(charmlv)".jp.image
+            if charmlv > 200 {
+                charmIconView.startSweep()
+            }
         }
         
         if userInfo.activelv > 0 {
@@ -1110,7 +1159,8 @@ private extension EMLChatRoomUserInfoCard {
                 make.width.equalTo(34.px)
                 make.height.equalTo(14.px)
             }
-            activeIconView.jkr_setActiveLvImage(withActiveLv: userInfo.activelv)
+            let activelv = min(140, userInfo.activelv)
+            activeIconView.image = "icon_active_lv_\(activelv)".jp.image
         }
         
         if userInfo.newerStatus == 1 {
@@ -1131,7 +1181,8 @@ private extension EMLChatRoomUserInfoCard {
                 make.width.equalTo(24.px)
                 make.height.equalTo(24.px)
             }
-            cpLevelIconView.jkr_setCpLvImage(withCpLv: userInfo.cpLv)
+            let cpLv = min(15, userInfo.cpLv)
+            cpLevelIconView.image = "profile_cp_medal_level\(cpLv)".jp.image
         }
         
         levelsView.isHidden = levelsView.arrangedSubviews.count == 0
@@ -1151,11 +1202,9 @@ private extension EMLChatRoomUserInfoCard {
             }
             // 图源 baseWH 走逻辑 20（组件内部乘 screen scale）：勋章位与旧 rq_20x20 字节级等价，钻章按逻辑 24（§4a）。
             let urlStr = medal.resizedIconURL(20) ?? ""
-            medalIconView.jkr_setImage(
+            medalIconView.kf.setImage(
                 with: URL(string: urlStr),
-                placeholder: nil,
-                loadErrorPlaceholder: nil,
-                options: .setImageWithFadeAnimation
+                options: [.transition(.fade(0.2))]
             )
         }
         
@@ -1170,10 +1219,10 @@ private extension EMLChatRoomUserInfoCard {
         var colors: [UIColor]?
         if let skin = userInfo.dataCardSkin {
             if !skin.borderColor.isEmpty {
-                borderColor = UIColor(hexString: skin.borderColor)
+                borderColor = .hexString(skin.borderColor)
             }
             if skin.gradientColor.count > 0 {
-                colors = skin.gradientColor.map { UIColor(hexString: $0) }
+                colors = skin.gradientColor.map { .hexString($0) }
             }
         }
         
@@ -1241,10 +1290,10 @@ private extension EMLChatRoomUserInfoCard {
         
         // 贵族图腾
         if let totemIconView {
-            totemIconView.jkr_setImage(with: URL(string: skin.bgImage),
-                                       placeholder: nil,
-                                       loadErrorPlaceholder: nil,
-                                       options: .setImageWithFadeAnimation)
+            totemIconView.kf.setImage(
+                with: URL(string: skin.bgImage),
+                options: [.transition(.fade(0.2))]
+            )
         }
     }
     
@@ -1268,18 +1317,19 @@ private extension EMLChatRoomUserInfoCard {
         
         // 贵族图标
         if let nobilityIconView, let nobilityIcon = userInfo.nobilityIcon {
-            nobilityIconView.jkr_setImage(with: URL(string: nobilityIcon.rq_40x40),
-                                          placeholder: nil,
-                                          loadErrorPlaceholder: nil,
-                                          options: .setImageWithFadeAnimation)
+            nobilityIconView.kf.setImage(
+                with: URL(string: nobilityIcon.rq_40x40),
+                options: [.transition(.fade(0.2))]
+            )
         }
         
         // CP头像
         if let cpAvatarView, let cpAvatarurl = userInfo.cpAvatarurl {
-            cpAvatarView.jkr_setImage(with: URL(string: cpAvatarurl.rq_40x40),
-                                      placeholder: cpAvatarView.image,
-                                      loadErrorPlaceholder: cpAvatarView.image,
-                                      options: .setImageWithFadeAnimation)
+            cpAvatarView.kf.setImage(
+                with: URL(string: cpAvatarurl.rq_40x40),
+                placeholder: cpAvatarView.image,
+                options: [.transition(.fade(0.2))]
+            )
         }
         
         // CP戒指

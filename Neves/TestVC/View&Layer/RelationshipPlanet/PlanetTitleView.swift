@@ -22,10 +22,10 @@ class PlanetTitleView: UIView {
         nameLabel.font = .systemFont(ofSize: 23.px, weight: .bold)
         nameLabel.text = style.title
         nameLabel.sizeToFit()
-        nameLabel.height = 32.5.px
+        nameLabel.jp_height = 32.5.px
         
         nameView.startPoint(0, 0.5).endPoint(1, 0.5)
-        nameView.frame = [HalfDiffValue(width, nameLabel.width), 0, nameLabel.width, nameLabel.height]
+        nameView.frame = [HalfDiffValue(jp_width, nameLabel.jp_width), 0, nameLabel.jp_width, nameLabel.jp_height]
         nameView.addSubview(nameLabel)
         nameView.mask = nameLabel
         addSubview(nameView)
@@ -56,16 +56,16 @@ class PlanetTitleView: UIView {
             center = [RelationshipPlanet.planetW * 0.5 + diffCenterX, RelationshipPlanet.planetH * 0.5]
         }
         
-        var countX: CGFloat = layout.location == .main ? nameView.x : HalfDiffValue(width, countView.width)
+        var countX: CGFloat = layout.location == .main ? nameView.jp_x : HalfDiffValue(jp_width, countView.jp_width)
         guard let count = count else {
-            countView.x = countX
+            countView.jp_x = countX
             return
         }
         
         guard count > 0 else {
-            nameView.y = HalfDiffValue(height, nameView.height)
+            nameView.jp_y = HalfDiffValue(jp_height, nameView.jp_height)
             
-            countView.x = countX
+            countView.jp_x = countX
             countView.alpha = 0
             return
         }
@@ -76,11 +76,11 @@ class PlanetTitleView: UIView {
         
         countLabel.attributedText = countAttStr
         countLabel.sizeToFit()
-        countLabel.height = 25.5.px
+        countLabel.jp_height = 25.5.px
         
-        nameView.y = 0
-        if layout.location != .main { countX = HalfDiffValue(width, countLabel.width) }
-        countView.frame = [countX, nameView.maxY + 3.px, countLabel.width, countLabel.height]
+        nameView.jp_y = 0
+        if layout.location != .main { countX = HalfDiffValue(jp_width, countLabel.jp_width) }
+        countView.frame = [countX, nameView.jp_maxY + 3.px, countLabel.jp_width, countLabel.jp_height]
         countView.alpha = 1
     }
     

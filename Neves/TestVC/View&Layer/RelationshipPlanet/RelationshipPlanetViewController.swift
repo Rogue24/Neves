@@ -13,7 +13,7 @@ class RelationshipPlanetViewController: TestBaseViewController {
         super.viewDidLoad()
         
         let universeView = UniverseView()
-        universeView.y = PortraitScreenHeight - DiffTabBarH - universeView.height - 80
+        universeView.jp_y = PortraitScreenHeight - DiffTabBarH - universeView.jp_height - 80
         view.addSubview(universeView)
     }
     

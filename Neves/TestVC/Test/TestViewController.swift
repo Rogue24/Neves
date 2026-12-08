@@ -74,8 +74,8 @@ extension TestViewController {
 extension TestViewController {
     func testHYLabel() {
         demoLabel.text = "作者:@coderwhy 话题:#Label字符串识别# 网址:http://www.520it.com"
-        demoLabel.size = .init(width: 200, height: 200)
-        demoLabel.origin = .init(x: 20, y: 200)
+        demoLabel.jp_size = .init(width: 200, height: 200)
+        demoLabel.jp_origin = .init(x: 20, y: 200)
         view.addSubview(demoLabel)
         
         demoLabel.userTapHandler = { (label, user, range) in

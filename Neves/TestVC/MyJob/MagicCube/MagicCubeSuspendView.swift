@@ -53,8 +53,8 @@ extension MagicCubeSuspendView {
         let suspendView = MagicCubeSuspendView()
         suspendView.safeFrame = [contentInset.left,
                                  contentInset.top,
-                                 view.width - contentInset.left - contentInset.right,
-                                 view.height - contentInset.top - contentInset.bottom]
+                                 view.jp_width - contentInset.left - contentInset.right,
+                                 view.jp_height - contentInset.top - contentInset.bottom]
         suspendView.frame.origin.x = view.frame.width - suspendView.frame.width
         suspendView.frame.origin.y = (view.frame.height - suspendView.frame.height) * 0.5
         suspendView.alpha = 0

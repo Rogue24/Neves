@@ -48,7 +48,7 @@ class PanScrollViewController: TestBaseViewController {
         
         let tv = TapView()
         tv.tag = 1
-        tv.origin = [HalfDiffValue(PortraitScreenWidth, tv.width), HalfDiffValue(PortraitScreenHeight, tv.height)]
+        tv.jp_origin = [HalfDiffValue(PortraitScreenWidth, tv.jp_width), HalfDiffValue(PortraitScreenHeight, tv.jp_height)]
         view.addSubview(tv)
         let panGR = UIPanGestureRecognizer(target: self, action: #selector(panHandler))
         view.addGestureRecognizer(panGR)

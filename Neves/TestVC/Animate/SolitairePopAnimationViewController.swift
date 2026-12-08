@@ -82,7 +82,7 @@ class SolitairePopAnimationViewController: TestBaseViewController {
         btn1.setTitle("播放动画", for: .normal)
         btn1.setTitleColor(.randomColor, for: .normal)
         btn1.backgroundColor = .randomColor
-        btn1.frame = [30, slider.maxY + 20, 80, 40]
+        btn1.frame = [30, slider.jp_maxY + 20, 80, 40]
         btn1.addTarget(self, action: #selector(playAnim), for: .touchUpInside)
         view.addSubview(btn1)
         
@@ -91,7 +91,7 @@ class SolitairePopAnimationViewController: TestBaseViewController {
         btn2.setTitle("截取一帧", for: .normal)
         btn2.setTitleColor(.randomColor, for: .normal)
         btn2.backgroundColor = .randomColor
-        btn2.frame = [CGFloat(80 + 10 + 30), slider.maxY + 20, 80, 40]
+        btn2.frame = [CGFloat(80 + 10 + 30), slider.jp_maxY + 20, 80, 40]
         btn2.addTarget(self, action: #selector(drawAnim), for: .touchUpInside)
         view.addSubview(btn2)
         
@@ -100,11 +100,11 @@ class SolitairePopAnimationViewController: TestBaseViewController {
         btn3.setTitle("制作视频", for: .normal)
         btn3.setTitleColor(.randomColor, for: .normal)
         btn3.backgroundColor = .randomColor
-        btn3.frame = [CGFloat(CGFloat(80 + 10) * 2 + 30), slider.maxY + 20, 80, 40]
+        btn3.frame = [CGFloat(CGFloat(80 + 10) * 2 + 30), slider.jp_maxY + 20, 80, 40]
         btn3.addTarget(self, action: #selector(makeVideo), for: .touchUpInside)
         view.addSubview(btn3)
         
-        drawView.frame = [HalfDiffValue(PortraitScreenWidth, 150), btn2.maxY + 20, 150, 150]
+        drawView.frame = [HalfDiffValue(PortraitScreenWidth, 150), btn2.jp_maxY + 20, 150, 150]
         drawView.backgroundColor = .randomColor
         drawView.contentMode = .scaleAspectFit
         view.addSubview(drawView)

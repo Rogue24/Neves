@@ -32,7 +32,7 @@ class M34TestViewController: TestBaseViewController {
         slider.maximumValue = 1
         slider.value = 0
         slider.addTarget(self, action: #selector(sliderValueDidChanged(_:)), for: .valueChanged)
-        slider.frame = [20.px, PortraitScreenHeight - 220, PortraitScreenWidth - 50.px, slider.height]
+        slider.frame = [20.px, PortraitScreenHeight - 220, PortraitScreenWidth - 50.px, slider.jp_height]
         view.addSubview(slider)
     }
     

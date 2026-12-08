@@ -27,6 +27,59 @@
 		002E7900295EBCF50071E30C /* GuideIntoRoomUserIconListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002E78FF295EBCF50071E30C /* GuideIntoRoomUserIconListView.swift */; };
 		002E7902295EBD430071E30C /* GuideIntoRoomFmView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002E7901295EBD430071E30C /* GuideIntoRoomFmView.swift */; };
 		003AE9F82F20B29800AE73BF /* TestScrollingSetOffsetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003AE9F72F20B29800AE73BF /* TestScrollingSetOffsetViewController.swift */; };
+		003F2DDC30C655C600CAED60 /* JKRCSSSRemoteModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DDB30C655C600CAED60 /* JKRCSSSRemoteModel.m */; };
+		003F2DDF30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DDE30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.m */; };
+		003F2DE230C6568500CAED60 /* JKRNewCPContentUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DE130C6568500CAED60 /* JKRNewCPContentUser.m */; };
+		003F2DE830C6577900CAED60 /* Log+TFUnicodeReadable.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DE630C6577900CAED60 /* Log+TFUnicodeReadable.m */; };
+		003F2DE930C6577900CAED60 /* EMLLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DE430C6577900CAED60 /* EMLLogger.m */; };
+		003F2DEA30C6577900CAED60 /* EMLLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DE530C6577900CAED60 /* EMLLogger.swift */; };
+		003F2DEC30C65CF400CAED60 /* LoadingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DEB30C65CF400CAED60 /* LoadingPlayer.swift */; };
+		003F2E4E30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DFC30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.m */; };
+		003F2E4F30C664A800CAED60 /* UIView+MP4HWDecode.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3430C664A800CAED60 /* UIView+MP4HWDecode.m */; };
+		003F2E5030C664A800CAED60 /* QGAnimatedImageBufferManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DF430C664A800CAED60 /* QGAnimatedImageBufferManager.m */; };
+		003F2E5130C664A800CAED60 /* UIColor+VAPUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2E30C664A800CAED60 /* UIColor+VAPUtil.m */; };
+		003F2E5230C664A800CAED60 /* QGMP4AnimatedImageFrame.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0C30C664A800CAED60 /* QGMP4AnimatedImageFrame.m */; };
+		003F2E5330C664A800CAED60 /* QGVAPMetalUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1E30C664A800CAED60 /* QGVAPMetalUtil.m */; };
+		003F2E5430C664A800CAED60 /* QGMP4FrameHWDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0230C664A800CAED60 /* QGMP4FrameHWDecoder.m */; };
+		003F2E5530C664A800CAED60 /* QGAnimatedImageDecodeManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DF830C664A800CAED60 /* QGAnimatedImageDecodeManager.m */; };
+		003F2E5630C664A800CAED60 /* NSArray+VAPUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2630C664A800CAED60 /* NSArray+VAPUtil.m */; };
+		003F2E5730C664A800CAED60 /* QGVAPConfigModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1030C664A800CAED60 /* QGVAPConfigModel.m */; };
+		003F2E5830C664A800CAED60 /* QGMP4Box.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1730C664A800CAED60 /* QGMP4Box.m */; };
+		003F2E5930C664A800CAED60 /* QGVAPWrapView.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DF030C664A800CAED60 /* QGVAPWrapView.m */; };
+		003F2E5A30C664A800CAED60 /* QGBaseAnimatedImageFrame.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0630C664A800CAED60 /* QGBaseAnimatedImageFrame.m */; };
+		003F2E5B30C664A800CAED60 /* QGVAPMetalView.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E4130C664A800CAED60 /* QGVAPMetalView.m */; };
+		003F2E5C30C664A800CAED60 /* QGVAPSafeMutableDictionary.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2230C664A800CAED60 /* QGVAPSafeMutableDictionary.m */; };
+		003F2E5D30C664A800CAED60 /* QGHWDMetalRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3B30C664A800CAED60 /* QGHWDMetalRenderer.m */; };
+		003F2E5E30C664A800CAED60 /* QGMP4HWDFileInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0E30C664A800CAED60 /* QGMP4HWDFileInfo.m */; };
+		003F2E5F30C664A800CAED60 /* UIDevice+VAPUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3030C664A800CAED60 /* UIDevice+VAPUtil.m */; };
+		003F2E6030C664A800CAED60 /* QGHWDMetalView.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3D30C664A800CAED60 /* QGHWDMetalView.m */; };
+		003F2E6130C664A800CAED60 /* QGVAPMaskInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1230C664A800CAED60 /* QGVAPMaskInfo.m */; };
+		003F2E6230C664A800CAED60 /* QGAnimatedImageDecodeThread.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DFA30C664A800CAED60 /* QGAnimatedImageDecodeThread.m */; };
+		003F2E6330C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1C30C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.m */; };
+		003F2E6430C664A800CAED60 /* QGBaseDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0030C664A800CAED60 /* QGBaseDecoder.m */; };
+		003F2E6530C664A800CAED60 /* QGHWDMP4OpenGLView.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E4530C664A800CAED60 /* QGHWDMP4OpenGLView.m */; };
+		003F2E6630C664A800CAED60 /* QGMP4Parser.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1930C664A800CAED60 /* QGMP4Parser.m */; };
+		003F2E6730C664A800CAED60 /* NSDictionary+VAPUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2830C664A800CAED60 /* NSDictionary+VAPUtil.m */; };
+		003F2E6830C664A800CAED60 /* UIGestureRecognizer+VAPUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3230C664A800CAED60 /* UIGestureRecognizer+VAPUtil.m */; };
+		003F2E6930C664A800CAED60 /* QGHWDShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E4A30C664A800CAED60 /* QGHWDShaders.metal */; };
+		003F2E6A30C664A800CAED60 /* QGBaseDFileInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0A30C664A800CAED60 /* QGBaseDFileInfo.m */; };
+		003F2E6B30C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E0830C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.m */; };
+		003F2E6C30C664A800CAED60 /* QGVAPMetalRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3F30C664A800CAED60 /* QGVAPMetalRenderer.m */; };
+		003F2E6E30C664A800CAED60 /* QGAnimatedImageDecodeConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DF630C664A800CAED60 /* QGAnimatedImageDecodeConfig.m */; };
+		003F2E6F30C664A800CAED60 /* QGVAPSafeMutableArray.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2030C664A800CAED60 /* QGVAPSafeMutableArray.m */; };
+		003F2E7030C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2A30C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.m */; };
+		003F2E7130C664A800CAED60 /* QGVAPTextureLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E1430C664A800CAED60 /* QGVAPTextureLoader.m */; };
+		003F2E7230C664A800CAED60 /* QGVAPConfigManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DFE30C664A800CAED60 /* QGVAPConfigManager.m */; };
+		003F2E7330C664A800CAED60 /* UIView+VAP.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2DF230C664A800CAED60 /* UIView+VAP.m */; };
+		003F2E7430C664A800CAED60 /* QGVAPLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E3730C664A800CAED60 /* QGVAPLogger.m */; };
+		003F2E7530C664A800CAED60 /* QGVAPWeakProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E2430C664A800CAED60 /* QGVAPWeakProxy.m */; };
+		003F2E7830C665A000CAED60 /* JKRIdentityLabelResource.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E7730C665A000CAED60 /* JKRIdentityLabelResource.m */; };
+		003F2E7B30C66A6200CAED60 /* JKRInfluenceLvView.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E7A30C66A6200CAED60 /* JKRInfluenceLvView.m */; };
+		003F2E7E30C66ABD00CAED60 /* EMLCPRingInfoModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E7D30C66ABD00CAED60 /* EMLCPRingInfoModel.m */; };
+		003F2E8030C66B4B00CAED60 /* FamilyNameplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E7F30C66B4B00CAED60 /* FamilyNameplateView.swift */; };
+		003F2E8330C6B7D200CAED60 /* UILabel+JKRExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8230C6B7D200CAED60 /* UILabel+JKRExtension.m */; };
+		003F2E8630C6B7EC00CAED60 /* UIFont+JKRExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8530C6B7EC00CAED60 /* UIFont+JKRExtension.m */; };
+		003F2E8930C6B87D00CAED60 /* UIColor+JKRColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 003F2E8830C6B87D00CAED60 /* UIColor+JKRColor.m */; };
 		00421ADB305B85B7008EFF5D /* UserInfoCardTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00421ADA305B85B7008EFF5D /* UserInfoCardTestViewController.swift */; };
 		00421ADD305B8749008EFF5D /* user_card_106230_data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00421ADC305B8749008EFF5D /* user_card_106230_data.txt */; };
 		00421AE2305B879B008EFF5D /* EMLChatRoomUserInfoCard+Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00421ADF305B879B008EFF5D /* EMLChatRoomUserInfoCard+Model.swift */; };
@@ -558,6 +611,111 @@
 		002E78FF295EBCF50071E30C /* GuideIntoRoomUserIconListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideIntoRoomUserIconListView.swift; sourceTree = "<group>"; };
 		002E7901295EBD430071E30C /* GuideIntoRoomFmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideIntoRoomFmView.swift; sourceTree = "<group>"; };
 		003AE9F72F20B29800AE73BF /* TestScrollingSetOffsetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestScrollingSetOffsetViewController.swift; sourceTree = "<group>"; };
+		003F2DDA30C655C600CAED60 /* JKRCSSSRemoteModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JKRCSSSRemoteModel.h; sourceTree = "<group>"; };
+		003F2DDB30C655C600CAED60 /* JKRCSSSRemoteModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JKRCSSSRemoteModel.m; sourceTree = "<group>"; };
+		003F2DDD30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "JKRCSSSRemoteModel+Extension.h"; sourceTree = "<group>"; };
+		003F2DDE30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "JKRCSSSRemoteModel+Extension.m"; sourceTree = "<group>"; };
+		003F2DE030C6568500CAED60 /* JKRNewCPContentUser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JKRNewCPContentUser.h; sourceTree = "<group>"; };
+		003F2DE130C6568500CAED60 /* JKRNewCPContentUser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JKRNewCPContentUser.m; sourceTree = "<group>"; };
+		003F2DE330C6577900CAED60 /* EMLLogger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EMLLogger.h; sourceTree = "<group>"; };
+		003F2DE430C6577900CAED60 /* EMLLogger.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EMLLogger.m; sourceTree = "<group>"; };
+		003F2DE530C6577900CAED60 /* EMLLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMLLogger.swift; sourceTree = "<group>"; };
+		003F2DE630C6577900CAED60 /* Log+TFUnicodeReadable.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "Log+TFUnicodeReadable.m"; sourceTree = "<group>"; };
+		003F2DEB30C65CF400CAED60 /* LoadingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingPlayer.swift; sourceTree = "<group>"; };
+		003F2DED30C664A800CAED60 /* VAPMacros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VAPMacros.h; sourceTree = "<group>"; };
+		003F2DEE30C664A800CAED60 /* QGVAPlayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPlayer.h; sourceTree = "<group>"; };
+		003F2DEF30C664A800CAED60 /* QGVAPWrapView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPWrapView.h; sourceTree = "<group>"; };
+		003F2DF030C664A800CAED60 /* QGVAPWrapView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPWrapView.m; sourceTree = "<group>"; };
+		003F2DF130C664A800CAED60 /* UIView+VAP.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIView+VAP.h"; sourceTree = "<group>"; };
+		003F2DF230C664A800CAED60 /* UIView+VAP.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIView+VAP.m"; sourceTree = "<group>"; };
+		003F2DF330C664A800CAED60 /* QGAnimatedImageBufferManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGAnimatedImageBufferManager.h; sourceTree = "<group>"; };
+		003F2DF430C664A800CAED60 /* QGAnimatedImageBufferManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGAnimatedImageBufferManager.m; sourceTree = "<group>"; };
+		003F2DF530C664A800CAED60 /* QGAnimatedImageDecodeConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGAnimatedImageDecodeConfig.h; sourceTree = "<group>"; };
+		003F2DF630C664A800CAED60 /* QGAnimatedImageDecodeConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGAnimatedImageDecodeConfig.m; sourceTree = "<group>"; };
+		003F2DF730C664A800CAED60 /* QGAnimatedImageDecodeManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGAnimatedImageDecodeManager.h; sourceTree = "<group>"; };
+		003F2DF830C664A800CAED60 /* QGAnimatedImageDecodeManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGAnimatedImageDecodeManager.m; sourceTree = "<group>"; };
+		003F2DF930C664A800CAED60 /* QGAnimatedImageDecodeThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGAnimatedImageDecodeThread.h; sourceTree = "<group>"; };
+		003F2DFA30C664A800CAED60 /* QGAnimatedImageDecodeThread.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGAnimatedImageDecodeThread.m; sourceTree = "<group>"; };
+		003F2DFB30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGAnimatedImageDecodeThreadPool.h; sourceTree = "<group>"; };
+		003F2DFC30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGAnimatedImageDecodeThreadPool.m; sourceTree = "<group>"; };
+		003F2DFD30C664A800CAED60 /* QGVAPConfigManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPConfigManager.h; sourceTree = "<group>"; };
+		003F2DFE30C664A800CAED60 /* QGVAPConfigManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPConfigManager.m; sourceTree = "<group>"; };
+		003F2DFF30C664A800CAED60 /* QGBaseDecoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGBaseDecoder.h; sourceTree = "<group>"; };
+		003F2E0030C664A800CAED60 /* QGBaseDecoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGBaseDecoder.m; sourceTree = "<group>"; };
+		003F2E0130C664A800CAED60 /* QGMP4FrameHWDecoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGMP4FrameHWDecoder.h; sourceTree = "<group>"; };
+		003F2E0230C664A800CAED60 /* QGMP4FrameHWDecoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGMP4FrameHWDecoder.m; sourceTree = "<group>"; };
+		003F2E0530C664A800CAED60 /* QGBaseAnimatedImageFrame.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGBaseAnimatedImageFrame.h; sourceTree = "<group>"; };
+		003F2E0630C664A800CAED60 /* QGBaseAnimatedImageFrame.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGBaseAnimatedImageFrame.m; sourceTree = "<group>"; };
+		003F2E0730C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "QGBaseAnimatedImageFrame+Displaying.h"; sourceTree = "<group>"; };
+		003F2E0830C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "QGBaseAnimatedImageFrame+Displaying.m"; sourceTree = "<group>"; };
+		003F2E0930C664A800CAED60 /* QGBaseDFileInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGBaseDFileInfo.h; sourceTree = "<group>"; };
+		003F2E0A30C664A800CAED60 /* QGBaseDFileInfo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGBaseDFileInfo.m; sourceTree = "<group>"; };
+		003F2E0B30C664A800CAED60 /* QGMP4AnimatedImageFrame.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGMP4AnimatedImageFrame.h; sourceTree = "<group>"; };
+		003F2E0C30C664A800CAED60 /* QGMP4AnimatedImageFrame.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGMP4AnimatedImageFrame.m; sourceTree = "<group>"; };
+		003F2E0D30C664A800CAED60 /* QGMP4HWDFileInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGMP4HWDFileInfo.h; sourceTree = "<group>"; };
+		003F2E0E30C664A800CAED60 /* QGMP4HWDFileInfo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGMP4HWDFileInfo.m; sourceTree = "<group>"; };
+		003F2E0F30C664A800CAED60 /* QGVAPConfigModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPConfigModel.h; sourceTree = "<group>"; };
+		003F2E1030C664A800CAED60 /* QGVAPConfigModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPConfigModel.m; sourceTree = "<group>"; };
+		003F2E1130C664A800CAED60 /* QGVAPMaskInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPMaskInfo.h; sourceTree = "<group>"; };
+		003F2E1230C664A800CAED60 /* QGVAPMaskInfo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPMaskInfo.m; sourceTree = "<group>"; };
+		003F2E1330C664A800CAED60 /* QGVAPTextureLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPTextureLoader.h; sourceTree = "<group>"; };
+		003F2E1430C664A800CAED60 /* QGVAPTextureLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPTextureLoader.m; sourceTree = "<group>"; };
+		003F2E1630C664A800CAED60 /* QGMP4Box.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGMP4Box.h; sourceTree = "<group>"; };
+		003F2E1730C664A800CAED60 /* QGMP4Box.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGMP4Box.m; sourceTree = "<group>"; };
+		003F2E1830C664A800CAED60 /* QGMP4Parser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGMP4Parser.h; sourceTree = "<group>"; };
+		003F2E1930C664A800CAED60 /* QGMP4Parser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGMP4Parser.m; sourceTree = "<group>"; };
+		003F2E1B30C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPMetalShaderFunctionLoader.h; sourceTree = "<group>"; };
+		003F2E1C30C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPMetalShaderFunctionLoader.m; sourceTree = "<group>"; };
+		003F2E1D30C664A800CAED60 /* QGVAPMetalUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPMetalUtil.h; sourceTree = "<group>"; };
+		003F2E1E30C664A800CAED60 /* QGVAPMetalUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPMetalUtil.m; sourceTree = "<group>"; };
+		003F2E1F30C664A800CAED60 /* QGVAPSafeMutableArray.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPSafeMutableArray.h; sourceTree = "<group>"; };
+		003F2E2030C664A800CAED60 /* QGVAPSafeMutableArray.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPSafeMutableArray.m; sourceTree = "<group>"; };
+		003F2E2130C664A800CAED60 /* QGVAPSafeMutableDictionary.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPSafeMutableDictionary.h; sourceTree = "<group>"; };
+		003F2E2230C664A800CAED60 /* QGVAPSafeMutableDictionary.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPSafeMutableDictionary.m; sourceTree = "<group>"; };
+		003F2E2330C664A800CAED60 /* QGVAPWeakProxy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPWeakProxy.h; sourceTree = "<group>"; };
+		003F2E2430C664A800CAED60 /* QGVAPWeakProxy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPWeakProxy.m; sourceTree = "<group>"; };
+		003F2E2530C664A800CAED60 /* NSArray+VAPUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSArray+VAPUtil.h"; sourceTree = "<group>"; };
+		003F2E2630C664A800CAED60 /* NSArray+VAPUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSArray+VAPUtil.m"; sourceTree = "<group>"; };
+		003F2E2730C664A800CAED60 /* NSDictionary+VAPUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSDictionary+VAPUtil.h"; sourceTree = "<group>"; };
+		003F2E2830C664A800CAED60 /* NSDictionary+VAPUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSDictionary+VAPUtil.m"; sourceTree = "<group>"; };
+		003F2E2930C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSNotificationCenter+VAPThreadSafe.h"; sourceTree = "<group>"; };
+		003F2E2A30C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSNotificationCenter+VAPThreadSafe.m"; sourceTree = "<group>"; };
+		003F2E2D30C664A800CAED60 /* UIColor+VAPUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+VAPUtil.h"; sourceTree = "<group>"; };
+		003F2E2E30C664A800CAED60 /* UIColor+VAPUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+VAPUtil.m"; sourceTree = "<group>"; };
+		003F2E2F30C664A800CAED60 /* UIDevice+VAPUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIDevice+VAPUtil.h"; sourceTree = "<group>"; };
+		003F2E3030C664A800CAED60 /* UIDevice+VAPUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIDevice+VAPUtil.m"; sourceTree = "<group>"; };
+		003F2E3130C664A800CAED60 /* UIGestureRecognizer+VAPUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIGestureRecognizer+VAPUtil.h"; sourceTree = "<group>"; };
+		003F2E3230C664A800CAED60 /* UIGestureRecognizer+VAPUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIGestureRecognizer+VAPUtil.m"; sourceTree = "<group>"; };
+		003F2E3330C664A800CAED60 /* UIView+MP4HWDecode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIView+MP4HWDecode.h"; sourceTree = "<group>"; };
+		003F2E3430C664A800CAED60 /* UIView+MP4HWDecode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIView+MP4HWDecode.m"; sourceTree = "<group>"; };
+		003F2E3630C664A800CAED60 /* QGVAPLogger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPLogger.h; sourceTree = "<group>"; };
+		003F2E3730C664A800CAED60 /* QGVAPLogger.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPLogger.m; sourceTree = "<group>"; };
+		003F2E3A30C664A800CAED60 /* QGHWDMetalRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGHWDMetalRenderer.h; sourceTree = "<group>"; };
+		003F2E3B30C664A800CAED60 /* QGHWDMetalRenderer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGHWDMetalRenderer.m; sourceTree = "<group>"; };
+		003F2E3C30C664A800CAED60 /* QGHWDMetalView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGHWDMetalView.h; sourceTree = "<group>"; };
+		003F2E3D30C664A800CAED60 /* QGHWDMetalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGHWDMetalView.m; sourceTree = "<group>"; };
+		003F2E3E30C664A800CAED60 /* QGVAPMetalRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPMetalRenderer.h; sourceTree = "<group>"; };
+		003F2E3F30C664A800CAED60 /* QGVAPMetalRenderer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPMetalRenderer.m; sourceTree = "<group>"; };
+		003F2E4030C664A800CAED60 /* QGVAPMetalView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGVAPMetalView.h; sourceTree = "<group>"; };
+		003F2E4130C664A800CAED60 /* QGVAPMetalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGVAPMetalView.m; sourceTree = "<group>"; };
+		003F2E4430C664A800CAED60 /* QGHWDMP4OpenGLView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGHWDMP4OpenGLView.h; sourceTree = "<group>"; };
+		003F2E4530C664A800CAED60 /* QGHWDMP4OpenGLView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QGHWDMP4OpenGLView.m; sourceTree = "<group>"; };
+		003F2E4930C664A800CAED60 /* QGHWDMetalShaderSourceDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGHWDMetalShaderSourceDefine.h; sourceTree = "<group>"; };
+		003F2E4A30C664A800CAED60 /* QGHWDShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = QGHWDShaders.metal; sourceTree = "<group>"; };
+		003F2E4B30C664A800CAED60 /* QGHWDShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QGHWDShaderTypes.h; sourceTree = "<group>"; };
+		003F2E7630C665A000CAED60 /* JKRIdentityLabelResource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JKRIdentityLabelResource.h; sourceTree = "<group>"; };
+		003F2E7730C665A000CAED60 /* JKRIdentityLabelResource.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JKRIdentityLabelResource.m; sourceTree = "<group>"; };
+		003F2E7930C66A6200CAED60 /* JKRInfluenceLvView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JKRInfluenceLvView.h; sourceTree = "<group>"; };
+		003F2E7A30C66A6200CAED60 /* JKRInfluenceLvView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JKRInfluenceLvView.m; sourceTree = "<group>"; };
+		003F2E7C30C66ABD00CAED60 /* EMLCPRingInfoModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EMLCPRingInfoModel.h; sourceTree = "<group>"; };
+		003F2E7D30C66ABD00CAED60 /* EMLCPRingInfoModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EMLCPRingInfoModel.m; sourceTree = "<group>"; };
+		003F2E7F30C66B4B00CAED60 /* FamilyNameplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyNameplateView.swift; sourceTree = "<group>"; };
+		003F2E8130C6B7D200CAED60 /* UILabel+JKRExtension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UILabel+JKRExtension.h"; sourceTree = "<group>"; };
+		003F2E8230C6B7D200CAED60 /* UILabel+JKRExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UILabel+JKRExtension.m"; sourceTree = "<group>"; };
+		003F2E8430C6B7EC00CAED60 /* UIFont+JKRExtension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIFont+JKRExtension.h"; sourceTree = "<group>"; };
+		003F2E8530C6B7EC00CAED60 /* UIFont+JKRExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIFont+JKRExtension.m"; sourceTree = "<group>"; };
+		003F2E8730C6B87D00CAED60 /* UIColor+JKRColor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+JKRColor.h"; sourceTree = "<group>"; };
+		003F2E8830C6B87D00CAED60 /* UIColor+JKRColor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+JKRColor.m"; sourceTree = "<group>"; };
 		00421ADA305B85B7008EFF5D /* UserInfoCardTestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoCardTestViewController.swift; sourceTree = "<group>"; };
 		00421ADC305B8749008EFF5D /* user_card_106230_data.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = user_card_106230_data.txt; sourceTree = "<group>"; };
 		00421ADE305B879B008EFF5D /* EMLChatRoomUserInfoCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMLChatRoomUserInfoCard.swift; sourceTree = "<group>"; };
@@ -1183,6 +1341,209 @@
 			path = GuideIntoRoom;
 			sourceTree = "<group>";
 		};
+		003F2DE730C6577900CAED60 /* EMLLogger */ = {
+			isa = PBXGroup;
+			children = (
+				003F2DE330C6577900CAED60 /* EMLLogger.h */,
+				003F2DE430C6577900CAED60 /* EMLLogger.m */,
+				003F2DE530C6577900CAED60 /* EMLLogger.swift */,
+				003F2DE630C6577900CAED60 /* Log+TFUnicodeReadable.m */,
+			);
+			path = EMLLogger;
+			sourceTree = "<group>";
+		};
+		003F2E0330C664A800CAED60 /* Decoders */ = {
+			isa = PBXGroup;
+			children = (
+				003F2DFF30C664A800CAED60 /* QGBaseDecoder.h */,
+				003F2E0030C664A800CAED60 /* QGBaseDecoder.m */,
+				003F2E0130C664A800CAED60 /* QGMP4FrameHWDecoder.h */,
+				003F2E0230C664A800CAED60 /* QGMP4FrameHWDecoder.m */,
+			);
+			path = Decoders;
+			sourceTree = "<group>";
+		};
+		003F2E0430C664A800CAED60 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				003F2DF330C664A800CAED60 /* QGAnimatedImageBufferManager.h */,
+				003F2DF430C664A800CAED60 /* QGAnimatedImageBufferManager.m */,
+				003F2DF530C664A800CAED60 /* QGAnimatedImageDecodeConfig.h */,
+				003F2DF630C664A800CAED60 /* QGAnimatedImageDecodeConfig.m */,
+				003F2DF730C664A800CAED60 /* QGAnimatedImageDecodeManager.h */,
+				003F2DF830C664A800CAED60 /* QGAnimatedImageDecodeManager.m */,
+				003F2DF930C664A800CAED60 /* QGAnimatedImageDecodeThread.h */,
+				003F2DFA30C664A800CAED60 /* QGAnimatedImageDecodeThread.m */,
+				003F2DFB30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.h */,
+				003F2DFC30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.m */,
+				003F2DFD30C664A800CAED60 /* QGVAPConfigManager.h */,
+				003F2DFE30C664A800CAED60 /* QGVAPConfigManager.m */,
+				003F2E0330C664A800CAED60 /* Decoders */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		003F2E1530C664A800CAED60 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E0530C664A800CAED60 /* QGBaseAnimatedImageFrame.h */,
+				003F2E0630C664A800CAED60 /* QGBaseAnimatedImageFrame.m */,
+				003F2E0730C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.h */,
+				003F2E0830C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.m */,
+				003F2E0930C664A800CAED60 /* QGBaseDFileInfo.h */,
+				003F2E0A30C664A800CAED60 /* QGBaseDFileInfo.m */,
+				003F2E0B30C664A800CAED60 /* QGMP4AnimatedImageFrame.h */,
+				003F2E0C30C664A800CAED60 /* QGMP4AnimatedImageFrame.m */,
+				003F2E0D30C664A800CAED60 /* QGMP4HWDFileInfo.h */,
+				003F2E0E30C664A800CAED60 /* QGMP4HWDFileInfo.m */,
+				003F2E0F30C664A800CAED60 /* QGVAPConfigModel.h */,
+				003F2E1030C664A800CAED60 /* QGVAPConfigModel.m */,
+				003F2E1130C664A800CAED60 /* QGVAPMaskInfo.h */,
+				003F2E1230C664A800CAED60 /* QGVAPMaskInfo.m */,
+				003F2E1330C664A800CAED60 /* QGVAPTextureLoader.h */,
+				003F2E1430C664A800CAED60 /* QGVAPTextureLoader.m */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		003F2E1A30C664A800CAED60 /* MP4Parser */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E1630C664A800CAED60 /* QGMP4Box.h */,
+				003F2E1730C664A800CAED60 /* QGMP4Box.m */,
+				003F2E1830C664A800CAED60 /* QGMP4Parser.h */,
+				003F2E1930C664A800CAED60 /* QGMP4Parser.m */,
+			);
+			path = MP4Parser;
+			sourceTree = "<group>";
+		};
+		003F2E3530C664A800CAED60 /* Categorys */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E2530C664A800CAED60 /* NSArray+VAPUtil.h */,
+				003F2E2630C664A800CAED60 /* NSArray+VAPUtil.m */,
+				003F2E2730C664A800CAED60 /* NSDictionary+VAPUtil.h */,
+				003F2E2830C664A800CAED60 /* NSDictionary+VAPUtil.m */,
+				003F2E2930C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.h */,
+				003F2E2A30C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.m */,
+				003F2E2D30C664A800CAED60 /* UIColor+VAPUtil.h */,
+				003F2E2E30C664A800CAED60 /* UIColor+VAPUtil.m */,
+				003F2E2F30C664A800CAED60 /* UIDevice+VAPUtil.h */,
+				003F2E3030C664A800CAED60 /* UIDevice+VAPUtil.m */,
+				003F2E3130C664A800CAED60 /* UIGestureRecognizer+VAPUtil.h */,
+				003F2E3230C664A800CAED60 /* UIGestureRecognizer+VAPUtil.m */,
+				003F2E3330C664A800CAED60 /* UIView+MP4HWDecode.h */,
+				003F2E3430C664A800CAED60 /* UIView+MP4HWDecode.m */,
+			);
+			path = Categorys;
+			sourceTree = "<group>";
+		};
+		003F2E3830C664A800CAED60 /* Logger */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E3630C664A800CAED60 /* QGVAPLogger.h */,
+				003F2E3730C664A800CAED60 /* QGVAPLogger.m */,
+			);
+			path = Logger;
+			sourceTree = "<group>";
+		};
+		003F2E3930C664A800CAED60 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E1B30C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.h */,
+				003F2E1C30C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.m */,
+				003F2E1D30C664A800CAED60 /* QGVAPMetalUtil.h */,
+				003F2E1E30C664A800CAED60 /* QGVAPMetalUtil.m */,
+				003F2E1F30C664A800CAED60 /* QGVAPSafeMutableArray.h */,
+				003F2E2030C664A800CAED60 /* QGVAPSafeMutableArray.m */,
+				003F2E2130C664A800CAED60 /* QGVAPSafeMutableDictionary.h */,
+				003F2E2230C664A800CAED60 /* QGVAPSafeMutableDictionary.m */,
+				003F2E2330C664A800CAED60 /* QGVAPWeakProxy.h */,
+				003F2E2430C664A800CAED60 /* QGVAPWeakProxy.m */,
+				003F2E3530C664A800CAED60 /* Categorys */,
+				003F2E3830C664A800CAED60 /* Logger */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		003F2E4230C664A800CAED60 /* Vapx */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E3E30C664A800CAED60 /* QGVAPMetalRenderer.h */,
+				003F2E3F30C664A800CAED60 /* QGVAPMetalRenderer.m */,
+				003F2E4030C664A800CAED60 /* QGVAPMetalView.h */,
+				003F2E4130C664A800CAED60 /* QGVAPMetalView.m */,
+			);
+			path = Vapx;
+			sourceTree = "<group>";
+		};
+		003F2E4330C664A800CAED60 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E3A30C664A800CAED60 /* QGHWDMetalRenderer.h */,
+				003F2E3B30C664A800CAED60 /* QGHWDMetalRenderer.m */,
+				003F2E3C30C664A800CAED60 /* QGHWDMetalView.h */,
+				003F2E3D30C664A800CAED60 /* QGHWDMetalView.m */,
+				003F2E4230C664A800CAED60 /* Vapx */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		003F2E4630C664A800CAED60 /* OpenGL */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E4430C664A800CAED60 /* QGHWDMP4OpenGLView.h */,
+				003F2E4530C664A800CAED60 /* QGHWDMP4OpenGLView.m */,
+			);
+			path = OpenGL;
+			sourceTree = "<group>";
+		};
+		003F2E4730C664A800CAED60 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E4330C664A800CAED60 /* Metal */,
+				003F2E4630C664A800CAED60 /* OpenGL */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		003F2E4830C664A800CAED60 /* Classes */ = {
+			isa = PBXGroup;
+			children = (
+				003F2DED30C664A800CAED60 /* VAPMacros.h */,
+				003F2DEE30C664A800CAED60 /* QGVAPlayer.h */,
+				003F2DEF30C664A800CAED60 /* QGVAPWrapView.h */,
+				003F2DF030C664A800CAED60 /* QGVAPWrapView.m */,
+				003F2DF130C664A800CAED60 /* UIView+VAP.h */,
+				003F2DF230C664A800CAED60 /* UIView+VAP.m */,
+				003F2E0430C664A800CAED60 /* Controllers */,
+				003F2E1530C664A800CAED60 /* Models */,
+				003F2E1A30C664A800CAED60 /* MP4Parser */,
+				003F2E3930C664A800CAED60 /* Utils */,
+				003F2E4730C664A800CAED60 /* Views */,
+			);
+			path = Classes;
+			sourceTree = "<group>";
+		};
+		003F2E4C30C664A800CAED60 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E4930C664A800CAED60 /* QGHWDMetalShaderSourceDefine.h */,
+				003F2E4A30C664A800CAED60 /* QGHWDShaders.metal */,
+				003F2E4B30C664A800CAED60 /* QGHWDShaderTypes.h */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		003F2E4D30C664A800CAED60 /* QGVAPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				003F2E4830C664A800CAED60 /* Classes */,
+				003F2E4C30C664A800CAED60 /* Shaders */,
+			);
+			path = QGVAPlayer;
+			sourceTree = "<group>";
+		};
 		00421AD9305B8585008EFF5D /* UserInfoCard */ = {
 			isa = PBXGroup;
 			children = (
@@ -1191,6 +1552,7 @@
 				00421ADF305B879B008EFF5D /* EMLChatRoomUserInfoCard+Model.swift */,
 				00421AE0305B879B008EFF5D /* EMLChatRoomUserInfoCard+Action.swift */,
 				00421AE1305B879B008EFF5D /* EMLCountryRegionBadgeCollectionView.swift */,
+				003F2E7F30C66B4B00CAED60 /* FamilyNameplateView.swift */,
 				00421AEA305B88FF008EFF5D /* EMLPopView.swift */,
 				00421AEB305B88FF008EFF5D /* EMLPopCard.swift */,
 				00421AF3305B89CC008EFF5D /* SweepImageView.swift */,
@@ -1198,6 +1560,7 @@
 				00421AFC305B8B47008EFF5D /* SVGAExImageView.swift */,
 				00421AFD305B8B47008EFF5D /* SVGAExImageView+API.swift */,
 				00421B04305B8C12008EFF5D /* HeadwearView.swift */,
+				003F2DEB30C65CF400CAED60 /* LoadingPlayer.swift */,
 				00421B00305B8B51008EFF5D /* RingerFXPlayer.swift */,
 				00421B06305B8DB6008EFF5D /* EdgeMaskView.swift */,
 				00421B08305B8DB6008EFF5D /* JPJvhua.swift */,
@@ -1211,8 +1574,18 @@
 		00421AE6305B88C3008EFF5D /* Other */ = {
 			isa = PBXGroup;
 			children = (
+				003F2E7C30C66ABD00CAED60 /* EMLCPRingInfoModel.h */,
+				003F2E7D30C66ABD00CAED60 /* EMLCPRingInfoModel.m */,
 				00421AE7305B88CB008EFF5D /* JKRMedalIconV2Model.h */,
 				00421AE8305B88CB008EFF5D /* JKRMedalIconV2Model.m */,
+				003F2E7930C66A6200CAED60 /* JKRInfluenceLvView.h */,
+				003F2E7A30C66A6200CAED60 /* JKRInfluenceLvView.m */,
+				003F2E8130C6B7D200CAED60 /* UILabel+JKRExtension.h */,
+				003F2E8230C6B7D200CAED60 /* UILabel+JKRExtension.m */,
+				003F2E8430C6B7EC00CAED60 /* UIFont+JKRExtension.h */,
+				003F2E8530C6B7EC00CAED60 /* UIFont+JKRExtension.m */,
+				003F2E8730C6B87D00CAED60 /* UIColor+JKRColor.h */,
+				003F2E8830C6B87D00CAED60 /* UIColor+JKRColor.m */,
 			);
 			path = Other;
 			sourceTree = "<group>";
@@ -1513,12 +1886,20 @@
 				00421B18305CDE8A008EFF5D /* ChatRoomGroupPower.h */,
 				009E3D393057EFAF00FA2E3B /* JKRCurrentUser.h */,
 				009E3D3A3057EFAF00FA2E3B /* JKRCurrentUser.m */,
+				003F2E7630C665A000CAED60 /* JKRIdentityLabelResource.h */,
+				003F2E7730C665A000CAED60 /* JKRIdentityLabelResource.m */,
 				00421B25305CDF6D008EFF5D /* EMLCountryRegionBadgeModel.h */,
 				00421B26305CDF6D008EFF5D /* EMLCountryRegionBadgeModel.m */,
 				00421B1F305CDEE4008EFF5D /* JKRBubble.h */,
 				00421B20305CDEE4008EFF5D /* JKRBubble.m */,
+				003F2DDA30C655C600CAED60 /* JKRCSSSRemoteModel.h */,
+				003F2DDB30C655C600CAED60 /* JKRCSSSRemoteModel.m */,
+				003F2DDD30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.h */,
+				003F2DDE30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.m */,
 				00421B22305CDEF2008EFF5D /* JKREntryEffect.h */,
 				00421B23305CDEF2008EFF5D /* JKREntryEffect.m */,
+				003F2DE030C6568500CAED60 /* JKRNewCPContentUser.h */,
+				003F2DE130C6568500CAED60 /* JKRNewCPContentUser.m */,
 				00421B15305CDE65008EFF5D /* EMLProfileTitlesModel.h */,
 				00421B16305CDE65008EFF5D /* EMLProfileTitlesModel.m */,
 				00421B19305CDEA9008EFF5D /* JPHeadEffectCfg.h */,
@@ -2148,6 +2529,7 @@
 		1A3545A9254E818B0032B677 /* ThirdLib */ = {
 			isa = PBXGroup;
 			children = (
+				003F2E4D30C664A800CAED60 /* QGVAPlayer */,
 				00EE358429A70BEE008902DD /* JYXBDrawingBoard */,
 				7151894727EB2AF400342645 /* FaceAware */,
 				1A3545AA254E818B0032B677 /* Extension */,
@@ -2678,6 +3060,7 @@
 				7190293E2818E485000F6E29 /* RoomPK */,
 				005310A53045673500B14F3B /* Medals */,
 				00421AD9305B8585008EFF5D /* UserInfoCard */,
+				003F2DE730C6577900CAED60 /* EMLLogger */,
 			);
 			path = MyJob;
 			sourceTree = "<group>";
@@ -3237,6 +3620,7 @@
 				1A35452A254E77600032B677 /* ManyLayerToMaskViewController.swift in Sources */,
 				1A354507254E77600032B677 /* JPProxy.m in Sources */,
 				0053548529607E5900E52CBB /* ImagePicker+API.swift in Sources */,
+				003F2E8030C66B4B00CAED60 /* FamilyNameplateView.swift in Sources */,
 				1A9E418E26BE44E3006941D0 /* ProcessorTestViewController.swift in Sources */,
 				00E7072D2CC7D83400733639 /* DeepLabV3ViewController.swift in Sources */,
 				1A3545AE254E818B0032B677 /* SwiftyJSON.Extension.swift in Sources */,
@@ -3258,6 +3642,7 @@
 				008DC2E529763D510039AB22 /* Hookable.swift in Sources */,
 				1A9E41A926BFE0C5006941D0 /* PropertyWrapperTestVC.swift in Sources */,
 				00A364282B2018D200CDCFAF /* JYXBDrawingBoardTestViewController.swift in Sources */,
+				003F2E7830C665A000CAED60 /* JKRIdentityLabelResource.m in Sources */,
 				1A59310327B8E5EF00DC60FC /* PlaygroundViewController.swift in Sources */,
 				71F249E52731517A00FAAD93 /* JPMagicGiftInfo.swift in Sources */,
 				716A8B6D26F58B0100D9C8E9 /* CGFloat.Extension.swift in Sources */,
@@ -3284,6 +3669,7 @@
 				005310DC3045674C00B14F3B /* MedalDetailListViewController.swift in Sources */,
 				009E3D2D3057E1BF00FA2E3B /* JKRShimmeringMask.m in Sources */,
 				009E3D2E3057E1BF00FA2E3B /* JKRShimmeringLabel.m in Sources */,
+				003F2DEC30C65CF400CAED60 /* LoadingPlayer.swift in Sources */,
 				009E3D2F3057E1BF00FA2E3B /* JKRAutoScrollLabel.m in Sources */,
 				005310DD3045674C00B14F3B /* MedalRankingIconViewModel.swift in Sources */,
 				005310DE3045674C00B14F3B /* MedalRankingListView.swift in Sources */,
@@ -3299,6 +3685,7 @@
 				005310E83045674C00B14F3B /* MedalRankingUserViewModel.swift in Sources */,
 				005310E93045674C00B14F3B /* MedalRankingMyView.swift in Sources */,
 				005310EA3045674C00B14F3B /* MedalRankingSegmentView.swift in Sources */,
+				003F2E8330C6B7D200CAED60 /* UILabel+JKRExtension.m in Sources */,
 				005310EB3045674C00B14F3B /* MedalDetailListView.swift in Sources */,
 				005310EC3045674C00B14F3B /* MedalWallCollectionView.swift in Sources */,
 				005310ED3045674C00B14F3B /* MedalRankingUserCell.swift in Sources */,
@@ -3317,6 +3704,45 @@
 				71F24A09273282AD00FAAD93 /* DragonSlayerInspireView.Bubble.swift in Sources */,
 				1A35433C254E75EB0032B677 /* AppDelegate.swift in Sources */,
 				00B57BE72F86C39500DBBE87 /* SimpleTimer.swift in Sources */,
+				003F2E4E30C664A800CAED60 /* QGAnimatedImageDecodeThreadPool.m in Sources */,
+				003F2E4F30C664A800CAED60 /* UIView+MP4HWDecode.m in Sources */,
+				003F2E5030C664A800CAED60 /* QGAnimatedImageBufferManager.m in Sources */,
+				003F2E5130C664A800CAED60 /* UIColor+VAPUtil.m in Sources */,
+				003F2E5230C664A800CAED60 /* QGMP4AnimatedImageFrame.m in Sources */,
+				003F2E5330C664A800CAED60 /* QGVAPMetalUtil.m in Sources */,
+				003F2E5430C664A800CAED60 /* QGMP4FrameHWDecoder.m in Sources */,
+				003F2E5530C664A800CAED60 /* QGAnimatedImageDecodeManager.m in Sources */,
+				003F2E5630C664A800CAED60 /* NSArray+VAPUtil.m in Sources */,
+				003F2E5730C664A800CAED60 /* QGVAPConfigModel.m in Sources */,
+				003F2E5830C664A800CAED60 /* QGMP4Box.m in Sources */,
+				003F2E5930C664A800CAED60 /* QGVAPWrapView.m in Sources */,
+				003F2E5A30C664A800CAED60 /* QGBaseAnimatedImageFrame.m in Sources */,
+				003F2E5B30C664A800CAED60 /* QGVAPMetalView.m in Sources */,
+				003F2E5C30C664A800CAED60 /* QGVAPSafeMutableDictionary.m in Sources */,
+				003F2E5D30C664A800CAED60 /* QGHWDMetalRenderer.m in Sources */,
+				003F2E5E30C664A800CAED60 /* QGMP4HWDFileInfo.m in Sources */,
+				003F2E5F30C664A800CAED60 /* UIDevice+VAPUtil.m in Sources */,
+				003F2E6030C664A800CAED60 /* QGHWDMetalView.m in Sources */,
+				003F2E6130C664A800CAED60 /* QGVAPMaskInfo.m in Sources */,
+				003F2E6230C664A800CAED60 /* QGAnimatedImageDecodeThread.m in Sources */,
+				003F2E6330C664A800CAED60 /* QGVAPMetalShaderFunctionLoader.m in Sources */,
+				003F2E6430C664A800CAED60 /* QGBaseDecoder.m in Sources */,
+				003F2E6530C664A800CAED60 /* QGHWDMP4OpenGLView.m in Sources */,
+				003F2E6630C664A800CAED60 /* QGMP4Parser.m in Sources */,
+				003F2E6730C664A800CAED60 /* NSDictionary+VAPUtil.m in Sources */,
+				003F2E6830C664A800CAED60 /* UIGestureRecognizer+VAPUtil.m in Sources */,
+				003F2E6930C664A800CAED60 /* QGHWDShaders.metal in Sources */,
+				003F2E6A30C664A800CAED60 /* QGBaseDFileInfo.m in Sources */,
+				003F2E6B30C664A800CAED60 /* QGBaseAnimatedImageFrame+Displaying.m in Sources */,
+				003F2E6C30C664A800CAED60 /* QGVAPMetalRenderer.m in Sources */,
+				003F2E6E30C664A800CAED60 /* QGAnimatedImageDecodeConfig.m in Sources */,
+				003F2E6F30C664A800CAED60 /* QGVAPSafeMutableArray.m in Sources */,
+				003F2E7030C664A800CAED60 /* NSNotificationCenter+VAPThreadSafe.m in Sources */,
+				003F2E7130C664A800CAED60 /* QGVAPTextureLoader.m in Sources */,
+				003F2E7230C664A800CAED60 /* QGVAPConfigManager.m in Sources */,
+				003F2E7330C664A800CAED60 /* UIView+VAP.m in Sources */,
+				003F2E7430C664A800CAED60 /* QGVAPLogger.m in Sources */,
+				003F2E7530C664A800CAED60 /* QGVAPWeakProxy.m in Sources */,
 				00421ADB305B85B7008EFF5D /* UserInfoCardTestViewController.swift in Sources */,
 				1A65873E2629E67300846689 /* PopViewTestViewController.swift in Sources */,
 				00421B03305B8BBA008EFF5D /* GradientLabel.swift in Sources */,
@@ -3382,6 +3808,7 @@
 				00C5618F2DF9E4CC00D35E7A /* TypingLabelViewController.swift in Sources */,
 				71048BCD2863282E00737278 /* KeyStore.swift in Sources */,
 				71B3008C27268F0800997B20 /* VideoMaker.ImageTest.swift in Sources */,
+				003F2DE230C6568500CAED60 /* JKRNewCPContentUser.m in Sources */,
 				00A364222B20114600CDCFAF /* UIView+RTL.swift in Sources */,
 				00055476291A56A800AEC49B /* ScreenRotatorState.swift in Sources */,
 				00421B1B305CDEA9008EFF5D /* JPHeadEffectCfg.m in Sources */,
@@ -3473,6 +3900,7 @@
 				71F249E42731517A00FAAD93 /* JPMagicCubeSuspendView.swift in Sources */,
 				1A35451E254E77600032B677 /* NSURL+JPExtension.m in Sources */,
 				71048BC82863000F00737278 /* KeyValueTestViewController.swift in Sources */,
+				003F2DDF30C655FB00CAED60 /* JKRCSSSRemoteModel+Extension.m in Sources */,
 				1A3544F8254E77600032B677 /* UIScreen.Extension.swift in Sources */,
 				71AB638227F5C287000CCF58 /* CosmicExplorationHostView.swift in Sources */,
 				71902948281924F0000F6E29 /* PKProgressRankListView.swift in Sources */,
@@ -3485,6 +3913,7 @@
 				71F24A0E27337C9700FAAD93 /* DragonSlayerEntrance.swift in Sources */,
 				71A7D9E028619ECC007960C3 /* DynamicMemberLookupTestViewController.swift in Sources */,
 				716EFCE92671F00700320C79 /* KingfisherTestViewController.swift in Sources */,
+				003F2E8930C6B87D00CAED60 /* UIColor+JKRColor.m in Sources */,
 				717F59DD27F6E74B00D759FB /* CosmicExplorationMenuView.swift in Sources */,
 				71B18FBB26D338E1006CF7C0 /* UpdateStore.swift in Sources */,
 				1A354542254E77600032B677 /* SublayerTransformTestVC.swift in Sources */,
@@ -3534,6 +3963,7 @@
 				7151895527EC574000342645 /* LoremPicsum.swift in Sources */,
 				71F249EB2731517A00FAAD93 /* Marebulabulas.TestData.swift in Sources */,
 				1A5930F627B8DD6900DC60FC /* TurntableView.Calculate.swift in Sources */,
+				003F2DDC30C655C600CAED60 /* JKRCSSSRemoteModel.m in Sources */,
 				719299E2281A332C00CCE872 /* PKResultPopView.swift in Sources */,
 				71F249DD2731517A00FAAD93 /* AsyncDecodeAnimationView.swift in Sources */,
 				71731F1C2668D56F00024564 /* UIScrollView.Extension.swift in Sources */,
@@ -3568,11 +3998,16 @@
 				00140ADD255396C2001B6106 /* GCDWorkItemTestVC.swift in Sources */,
 				1A3544FA254E77600032B677 /* JP.swift in Sources */,
 				002E78FC295E84260071E30C /* LoopPanScrollViewController.swift in Sources */,
+				003F2E7E30C66ABD00CAED60 /* EMLCPRingInfoModel.m in Sources */,
 				718A56A027F1B5730071C724 /* CosmicExplorationBannerView.swift in Sources */,
 				715E531B281BCE1400DEEE9B /* PKStarBottle.swift in Sources */,
 				1A354530254E77600032B677 /* GCDSemaphoreTestVC.swift in Sources */,
 				1A9E417826BE4061006941D0 /* TableViewAnimateController.swift in Sources */,
 				1A9E417E26BE42FB006941D0 /* TestTryCatchViewController.swift in Sources */,
+				003F2DE830C6577900CAED60 /* Log+TFUnicodeReadable.m in Sources */,
+				003F2DE930C6577900CAED60 /* EMLLogger.m in Sources */,
+				003F2DEA30C6577900CAED60 /* EMLLogger.swift in Sources */,
+				003F2E8630C6B7EC00CAED60 /* UIFont+JKRExtension.m in Sources */,
 				718A56A827F1B6A00071C724 /* CosmicExplorationRecordView.swift in Sources */,
 				1A354501254E77600032B677 /* JPIconButton.m in Sources */,
 				002792703025833900405857 /* CALayer+Image.swift in Sources */,
@@ -3583,6 +4018,7 @@
 				1A9E41AC26BFE19F006941D0 /* MemorySizeTestViewController.swift in Sources */,
 				00995C142E6C1EF200391279 /* LocalLLMViewController.swift in Sources */,
 				1A35450E254E77600032B677 /* JPBasicPopView.m in Sources */,
+				003F2E7B30C66A6200CAED60 /* JKRInfluenceLvView.m in Sources */,
 				1AF648452955956900752E57 /* MainActorTestVC.swift in Sources */,
 				717E8B7B26DDF44E000E3E9F /* PlanetView.swift in Sources */,
 				1A354500254E77600032B677 /* MainTableViewController.swift in Sources */,

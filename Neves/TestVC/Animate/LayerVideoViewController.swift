@@ -78,7 +78,7 @@ class LayerVideoViewController: TestBaseViewController {
         playerLayer.videoGravity = .resizeAspect
         let w: CGFloat = PortraitScreenWidth - 40
         let h: CGFloat = w * (9.0 / 16.0)
-        playerLayer.frame = [HalfDiffValue(PortraitScreenWidth, w), textView.maxY + 20, w, h]
+        playerLayer.frame = [HalfDiffValue(PortraitScreenWidth, w), textView.jp_maxY + 20, w, h]
         playerLayer.backgroundColor = UIColor.randomColor.cgColor
         view.layer.addSublayer(playerLayer)
     }

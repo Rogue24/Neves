@@ -15,12 +15,12 @@ protocol CellReusable {
 
 extension CellReusable where Self: UITableViewCell {
     static var reuseIdentifier: String { "\(self)" }
-    static var nib: UINib? { Self.nib() }
+    static var nib: UINib? { Self.jp_nib() }
 }
 
 extension CellReusable where Self: UICollectionViewCell {
     static var reuseIdentifier: String { "\(self)" }
-    static var nib: UINib? { Self.nib() }
+    static var nib: UINib? { Self.jp_nib() }
 }
 
 extension UITableView {

@@ -203,7 +203,7 @@ private extension PKStarBottle {
         guard isLaunching, count > 0 else { return }
         
         var origin = convert(bounds, to: view).origin
-        origin.x += width * 0.5
+        origin.x += jp_width * 0.5
         origin.y += 5.5
         
         var target = terminal.convert(terminal.bounds, to: view).origin

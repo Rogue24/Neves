@@ -7,7 +7,7 @@
 
 class PlayhousePKProgressViewModel<T: PKRankModelCompatible>: PKProgressViewModel<T> {
     
-    let infoView = PKProgressPlayhouseInfoView.loadFromNib()
+    let infoView = PKProgressPlayhouseInfoView.jp_loadFromNib()
     
     override init() {
         super.init()

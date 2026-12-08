@@ -266,7 +266,7 @@ extension CosmicExplorationPlanetView {
             icon.frame = [4.px, 2.px, 10.px, 10.px]
             addSubview(icon)
             
-            label.frame = [icon.maxX + 2.px, 0, 100, 14.px]
+            label.frame = [icon.jp_maxX + 2.px, 0, 100, 14.px]
             label.textColor = .white
             label.font = .systemFont(ofSize: 10.px)
             addSubview(label)
@@ -424,7 +424,7 @@ extension CosmicExplorationPlanetView {
             label.font = .systemFont(ofSize: 8.px)
             label.textColor = .white
             label.sizeToFit()
-            label.frame.origin = [userIcon.maxX + 2.px, HalfDiffValue(14.px, label.frame.height)]
+            label.frame.origin = [userIcon.jp_maxX + 2.px, HalfDiffValue(14.px, label.frame.height)]
             addSubview(label)
             
             supplyIcon.image = UIImage(named: "dragon_weideng")

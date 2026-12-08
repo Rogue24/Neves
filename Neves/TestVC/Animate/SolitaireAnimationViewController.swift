@@ -76,7 +76,7 @@ class SolitaireAnimationViewController: TestBaseViewController {
         btn1.setTitle("播放动画", for: .normal)
         btn1.setTitleColor(.randomColor, for: .normal)
         btn1.backgroundColor = .randomColor
-        btn1.frame = [30, slider.maxY + 20, 80, 40]
+        btn1.frame = [30, slider.jp_maxY + 20, 80, 40]
         btn1.addTarget(self, action: #selector(playAnim), for: .touchUpInside)
         view.addSubview(btn1)
         playAnim()
@@ -86,7 +86,7 @@ class SolitaireAnimationViewController: TestBaseViewController {
         btn2.setTitle("截取一帧", for: .normal)
         btn2.setTitleColor(.randomColor, for: .normal)
         btn2.backgroundColor = .randomColor
-        btn2.frame = [CGFloat(80 + 10 + 30), slider.maxY + 20, 80, 40]
+        btn2.frame = [CGFloat(80 + 10 + 30), slider.jp_maxY + 20, 80, 40]
         btn2.addTarget(self, action: #selector(drawAnim), for: .touchUpInside)
         view.addSubview(btn2)
         
@@ -95,7 +95,7 @@ class SolitaireAnimationViewController: TestBaseViewController {
         btn3.setTitle("制作视频", for: .normal)
         btn3.setTitleColor(.randomColor, for: .normal)
         btn3.backgroundColor = .randomColor
-        btn3.frame = [CGFloat(CGFloat(80 + 10) * 2 + 30), slider.maxY + 20, 80, 40]
+        btn3.frame = [CGFloat(CGFloat(80 + 10) * 2 + 30), slider.jp_maxY + 20, 80, 40]
         btn3.addTarget(self, action: #selector(makeVideo), for: .touchUpInside)
         view.addSubview(btn3)
         
@@ -104,11 +104,11 @@ class SolitaireAnimationViewController: TestBaseViewController {
         btn4.setTitle("播放视频", for: .normal)
         btn4.setTitleColor(.randomColor, for: .normal)
         btn4.backgroundColor = .randomColor
-        btn4.frame = [btn1.x, btn1.maxY + 5, 80, 40]
+        btn4.frame = [btn1.jp_x, btn1.jp_maxY + 5, 80, 40]
         btn4.addTarget(self, action: #selector(playVideo), for: .touchUpInside)
         view.addSubview(btn4)
         
-        drawView.frame = [HalfDiffValue(PortraitScreenWidth, 150), btn4.maxY + 10, 150, 150]
+        drawView.frame = [HalfDiffValue(PortraitScreenWidth, 150), btn4.jp_maxY + 10, 150, 150]
         drawView.backgroundColor = .randomColor
         drawView.contentMode = .scaleAspectFit
         view.addSubview(drawView)

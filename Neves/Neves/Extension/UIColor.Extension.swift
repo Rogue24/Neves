@@ -78,11 +78,47 @@ extension UIColor {
     }
     
     // MARK: - 通过十六进制颜色值创建颜色
-    class func hex(_ hex: UInt32, a: CGFloat = 1) -> Self {
+    @objc class func hex(_ hex: UInt32, a: CGFloat = 1) -> Self {
         let r = CGFloat((hex & 0xFF0000) >> 16) / 255.0
         let g = CGFloat((hex & 0x00FF00) >> 8) / 255.0
         let b = CGFloat(hex & 0x0000FF) / 255.0
         return Self.init(red: r, green: g, blue: b, alpha: a)
+    }
+    
+    @objc class func hexString(_ hex: String, a: CGFloat = 1) -> Self {
+        guard let rgb = rgb(from: hex) else {
+            return Self.init(red: 0, green: 0, blue: 0, alpha: a)
+        }
+
+        return Self.init(
+            red: CGFloat(rgb.r) / 255,
+            green: CGFloat(rgb.g) / 255,
+            blue: CGFloat(rgb.b) / 255,
+            alpha: a
+        )
+    }
+    
+    // MARK: - 十六进制颜色值转RGB
+    class func rgb(from hexString: String) -> (r: Int, g: Int, b: Int)? {
+        var hex = hexString.trimmingCharacters(in: .whitespacesAndNewlines)
+            .uppercased()
+        
+        if hex.hasPrefix("#") {
+            hex.removeFirst()
+        } else if hex.hasPrefix("0X") {
+            hex.removeFirst(2)
+        }
+        
+        guard hex.count == 6,
+              let value = UInt64(hex, radix: 16) else {
+            return nil
+        }
+        
+        let r = Int((value >> 16) & 0xFF)
+        let g = Int((value >> 8) & 0xFF)
+        let b = Int(value & 0xFF)
+        
+        return (r, g, b)
     }
     
     // MARK: - 随机颜色

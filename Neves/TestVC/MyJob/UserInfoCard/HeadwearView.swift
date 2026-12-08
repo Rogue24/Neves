@@ -1,6 +1,6 @@
 //
 //  HeadwearView2.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2023/8/10.
 //
@@ -24,7 +24,7 @@ class HeadwearView: SVGAExImageView {
     
     private var avatarView: AnimatedImageView?
     
-    deinit {
+    isolated deinit {
 //        avatarView?.kf.cancelDownloadTask()
 //        print("jpjpjp HeadwearView 死！！！")
     }

@@ -39,9 +39,9 @@ class BaseNavigationController: UINavigationController {
     
     private func logViewInfo() {
         // (428.0, 926.0) - (926.0, 428.0)
-        JPrint("view.size", view.size)
+        JPrint("view.size", view.jp_size)
         // (428.0, 926.0) - (926.0, 428.0)
-        JPrint("window.size", view.window?.size ?? .zero)
+        JPrint("window.size", view.window?.jp_size ?? .zero)
         // UIEdgeInsets(top: 47.0, left: 0.0, bottom: 34.0, right: 0.0) - UIEdgeInsets(top: 0.0, left: 47.0, bottom: 21.0, right: 47.0)
         JPrint("window.safeAreaInsets", view.window?.safeAreaInsets ?? .zero)
     }

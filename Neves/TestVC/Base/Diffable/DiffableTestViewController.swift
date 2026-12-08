@@ -88,7 +88,7 @@ class DiffableTestViewController: TestBaseViewController {
             contentView.addSubview(imgView)
             
             titleLabel.font = .systemFont(ofSize: 15.px, weight: .semibold)
-            titleLabel.frame = [imgView.maxX + 10.px, 0, 200.px, 80.px]
+            titleLabel.frame = [imgView.jp_maxX + 10.px, 0, 200.px, 80.px]
             titleLabel.textAlignment = .left
             contentView.addSubview(titleLabel)
         }

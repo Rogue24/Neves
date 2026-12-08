@@ -1,6 +1,6 @@
 //
 //  EdgeMaskView.swift
-//  Falla
+//  Neves_Example
 //
 //  Created by aa on 2026/7/18.
 //
@@ -30,7 +30,7 @@ class EdgeMaskView: UIView {
         addSubview(midMaskView)
         
         if maskInset.left > 0 {
-            let leftMaskView = "matte_shadow".fa.imageView
+            let leftMaskView = "matte_shadow".jp.imageView
             leftMaskView.contentMode = .scaleToFill
             leftMaskView.transform = CGAffineTransform(rotationAngle: CGFloat.pi * 0.5 * (Env.isRTL ? -1.0 : 1.0))
             addSubview(leftMaskView)
@@ -38,7 +38,7 @@ class EdgeMaskView: UIView {
         }
         
         if maskInset.right > 0 {
-            let rightMaskView = "matte_shadow".fa.imageView
+            let rightMaskView = "matte_shadow".jp.imageView
             rightMaskView.contentMode = .scaleToFill
             rightMaskView.transform = CGAffineTransform(rotationAngle: CGFloat.pi * 0.5 * (Env.isRTL ? 1.0 : -1.0))
             addSubview(rightMaskView)
@@ -46,7 +46,7 @@ class EdgeMaskView: UIView {
         }
         
         if maskInset.top > 0 {
-            let topMaskView = "matte_shadow".fa.imageView
+            let topMaskView = "matte_shadow".jp.imageView
             topMaskView.contentMode = .scaleToFill
             topMaskView.transform = CGAffineTransform(rotationAngle: CGFloat.pi)
             addSubview(topMaskView)
@@ -54,7 +54,7 @@ class EdgeMaskView: UIView {
         }
         
         if maskInset.bottom > 0 {
-            let bottomMaskView = "matte_shadow".fa.imageView
+            let bottomMaskView = "matte_shadow".jp.imageView
             bottomMaskView.contentMode = .scaleToFill
             addSubview(bottomMaskView)
             self.bottomMaskView = bottomMaskView

@@ -9,7 +9,7 @@ import UIKit
 
 class PKProgressViewModel<T: PKRankModelCompatible>: NSObject, UICollectionViewDataSource, UICollectionViewDelegate {
     
-    let contentView = PKProgressView.loadFromNib()
+    let contentView = PKProgressView.jp_loadFromNib()
     
     private(set) var leftRankModels: [T] = []
     private(set) var rightRankModels: [T] = []

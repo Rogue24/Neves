@@ -1,6 +1,6 @@
 //
 //  JKRMedalIconV2Model.m
-//  Falla
+//  Neves_Example
 //
 
 #import "JKRMedalIconV2Model.h"

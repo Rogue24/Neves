@@ -31,7 +31,7 @@ class MagicCubeViewController: TestBaseViewController {
     }
     
     func launchMagicCubeBubble(_ point: CGPoint) {
-        let isToLeft = point.x <= view.width * 0.5
+        let isToLeft = point.x <= view.jp_width * 0.5
         let isToTop = (point.y - JPMagicCubeBubbleView.bubbleH) >= NavTopMargin
         
         let site: JPMagicCubeBubbleView.Site

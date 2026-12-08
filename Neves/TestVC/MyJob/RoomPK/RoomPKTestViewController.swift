@@ -11,7 +11,7 @@ class RoomPKTestViewController: TestBaseViewController {
     
     let fmPkProgressVM = PKProgressViewModel<PKRankModel>()
     let phPkProgressVM = PlayhousePKProgressViewModel<PKRankModel>()
-    let outSideView = PKProgressOutSideView.loadFromNib()
+    let outSideView = PKProgressOutSideView.jp_loadFromNib()
     
     var isShot = false
     var isFm = true
@@ -40,7 +40,7 @@ class RoomPKTestViewController: TestBaseViewController {
         slider.maximumValue = 1
         slider.value = 0.5
         slider.addTarget(self, action: #selector(sliderValueDidChanged(_:)), for: .valueChanged)
-        slider.frame = [20.px, PortraitScreenHeight - 220, PortraitScreenWidth - 50.px, slider.height]
+        slider.frame = [20.px, PortraitScreenHeight - 220, PortraitScreenWidth - 50.px, slider.jp_height]
         view.addSubview(slider)
         
         makeBtn("胜利", [20.px, 450.px], #selector(shengli))
@@ -48,7 +48,7 @@ class RoomPKTestViewController: TestBaseViewController {
         makeBtn("打平", [180.px, 450.px], #selector(daping))
         
         let sOn = UISwitch()
-        sOn.origin = [270.px, 450.px]
+        sOn.jp_origin = [270.px, 450.px]
         sOn.isOn = isFm
         sOn.addTarget(self, action: #selector(sOnDidClick(_:)), for: .touchUpInside)
         view.addSubview(sOn)
@@ -70,10 +70,10 @@ class RoomPKTestViewController: TestBaseViewController {
         }
         starBottle.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didClickStarBottle)))
         
-        leftStatView.origin = [50.px, 666.px]
+        leftStatView.jp_origin = [50.px, 666.px]
         view.addSubview(leftStatView)
         
-        rightStatView.origin = [280.px, 666.px]
+        rightStatView.jp_origin = [280.px, 666.px]
         view.addSubview(rightStatView)
     }
     

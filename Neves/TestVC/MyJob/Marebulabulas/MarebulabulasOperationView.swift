@@ -64,9 +64,9 @@ extension MarebulabulasOperationView {
     func _setupRecordPart(_ scale: CGFloat) {
         recordControl = MarebulabulasRecordControl(totalTime: 5, minTime: 2)
         
-        let y: CGFloat = progressBgView.maxY + 47 * scale
-        let x: CGFloat = HalfDiffValue(frame.width, recordControl.width)
-        recordControl.origin = [x, y]
+        let y: CGFloat = progressBgView.jp_maxY + 47 * scale
+        let x: CGFloat = HalfDiffValue(frame.width, recordControl.jp_width)
+        recordControl.jp_origin = [x, y]
         insertSubview(recordControl, belowSubview: progressBgView)
     }
 }

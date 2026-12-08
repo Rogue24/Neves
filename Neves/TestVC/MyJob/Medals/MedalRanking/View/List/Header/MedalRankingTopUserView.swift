@@ -117,7 +117,7 @@ extension MedalRankingTopUserView {
     }
     
     func updateData(_ topUserVM: MedalRankingTopUserViewModel?) {
-        _ = mySubviews.reduce(mySubviews.first?.origin.y ?? 0) { $1.updateData(topUserVM, $0) }
+        _ = mySubviews.reduce(mySubviews.first?.jp_origin.y ?? 0) { $1.updateData(topUserVM, $0) }
     }
 }
 
