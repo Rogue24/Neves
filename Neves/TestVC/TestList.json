@@ -69,6 +69,10 @@
                 "vcCreateWay" : 0
             },
             {
+                "vcName": "MarkdownStreamingViewController",
+                "vcCreateWay" : 0
+            },
+            {
                 "vcName": "JPSwiftMacroGuideViewController",
                 "vcCreateWay" : 0
             },

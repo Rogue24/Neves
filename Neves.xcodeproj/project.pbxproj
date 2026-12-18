@@ -131,6 +131,7 @@
 		004D9B302F72A38700A7DB56 /* svip_main_lottie_1.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 004D9B1A2F72A38700A7DB56 /* svip_main_lottie_1.lottie */; };
 		004D9B312F72A38700A7DB56 /* svip_main_lottie_4.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 004D9B1D2F72A38700A7DB56 /* svip_main_lottie_4.lottie */; };
 		004D9B322F72A38700A7DB56 /* svip_main_lottie_2.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 004D9B1B2F72A38700A7DB56 /* svip_main_lottie_2.lottie */; };
+		0050985F30D5939300100F03 /* MarkdownStreamingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0050985E30D5939300100F03 /* MarkdownStreamingViewController.swift */; };
 		00520C2230595E93001B49FE /* medals_rank_quarterly_country_data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00520C1C30595E93001B49FE /* medals_rank_quarterly_country_data.txt */; };
 		00520C2330595E93001B49FE /* medals_test_data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00520C1F30595E93001B49FE /* medals_test_data.txt */; };
 		00520C2430595E93001B49FE /* medals_rank_overall_global_data.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00520C1B30595E93001B49FE /* medals_rank_overall_global_data.txt */; };
@@ -780,6 +781,7 @@
 		004D9B212F72A38700A7DB56 /* svip_main_lottie_8.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = svip_main_lottie_8.lottie; sourceTree = "<group>"; };
 		004D9B222F72A38700A7DB56 /* svip_main_lottie_9.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = svip_main_lottie_9.lottie; sourceTree = "<group>"; };
 		004D9B232F72A38700A7DB56 /* svip_main_lottie_10.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = svip_main_lottie_10.lottie; sourceTree = "<group>"; };
+		0050985E30D5939300100F03 /* MarkdownStreamingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownStreamingViewController.swift; sourceTree = "<group>"; };
 		00520C1930595E93001B49FE /* medals_rank_overall_country_data.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = medals_rank_overall_country_data.txt; sourceTree = "<group>"; };
 		00520C1A30595E93001B49FE /* medals_rank_overall_default_data.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = medals_rank_overall_default_data.txt; sourceTree = "<group>"; };
 		00520C1B30595E93001B49FE /* medals_rank_overall_global_data.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = medals_rank_overall_global_data.txt; sourceTree = "<group>"; };
@@ -1855,6 +1857,7 @@
 			children = (
 				0079757C2F48200700B178E1 /* AICropViewController.swift */,
 				9A26C0012FCA000100000001 /* JPiOS26FeaturesViewController.swift */,
+				0050985E30D5939300100F03 /* MarkdownStreamingViewController.swift */,
 				9B6000202FDD100100000001 /* SwiftMacroLessons */,
 			);
 			path = Codex;
@@ -3619,6 +3622,7 @@
 				0060D00B2F97544E00809046 /* Comparable+Extension.swift in Sources */,
 				1A35450F254E77600032B677 /* JPSeparateHeaderFooterView.m in Sources */,
 				718018C02722611A0056E699 /* LottieImagePicker.swift in Sources */,
+				0050985F30D5939300100F03 /* MarkdownStreamingViewController.swift in Sources */,
 				7190294C28192DF0000F6E29 /* PKProgressPlayhouseInfoView.swift in Sources */,
 				719A522F286D9F0A00619AD4 /* JPUserInfo.swift in Sources */,
 				00C561912DF9E70400D35E7A /* TypingTextView.swift in Sources */,
