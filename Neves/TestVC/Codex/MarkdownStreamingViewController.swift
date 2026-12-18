@@ -147,23 +147,58 @@ class MarkdownStreamingViewController: TestBaseViewController {
             guard let self else { return }
             let chars = Array(sample)
             for offset in stride(from: 0, to: chars.count, by: 4) {
-                guard !Task.isCancelled else { return }
+                print("begin~~")
+                guard !Task.isCancelled else {
+                    print("cancel~~")
+                    return
+                }
                 let end = min(offset + 4, chars.count)
                 markdown += String(chars[offset..<end])
                 updateWeb(markdown)
+                print("sleep~~")
                 try? await Task.sleep(nanoseconds: 35_000_000)
+                print("next~~")
             }
             statusLabel.text = "完成"
             startButton.isEnabled = true
+            print("done~~")
         }
     }
+    
+    /**
+     一个补充细节：在这个 UIKit 场景里，clear() 和这个 Task 闭包其实都在主线程串行执行。
+     严格说，主线程不可能在“ updateWeb(markdown) 执行到一半”时插入 cancel() —— 实际时序是 Task 跑到下一句 sleep 挂起、让出主线程后，用户点“清空”，clear() 才在主线程执行 cancel()。
+     但无论 cancel 发生在 sleep 期间还是 sleep 之前，最终都由 for 循环开头的 guard 兜住并结束任务，结果不变。
+     */
+    
+    // 如果`streamTask`内部正在循环中，此时点击执行`clear`，那必定是`sleep`期间；
+    // 执行了`cancel`，也必然是整个`clear`执行完，之后才会回到`sleep`结束，开启下一个循环；
+    // 回到循环的开头，由于执行了`cancel`，这时候的`isCancelled`为`true`，因此`return`；
+    // 所以直到这一步才是真正的结束整个`Task`的运行。
+    /* 👉🏻 循环过程中点击清空，打印如下：
+     begin~~
+     sleep~~
+     next~~
+     begin~~
+     sleep~~
+     next~~
+     begin~~
+     sleep~~
+     clear~~ 111
+     clear~~ 222
+     next~~
+     begin~~
+     cancel~~
+     */
 
     @objc private func clear() {
+        print("clear~~ 111")
         streamTask?.cancel()
         markdown = ""
         updateWeb("")
         statusLabel.text = "已清空"
         startButton.isEnabled = true
+        print("clear~~ 222")
     }
 
     /// Connect your SSE/WebSocket layer here. Batch tiny tokens before calling.
