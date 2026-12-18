@@ -514,7 +514,8 @@ private extension RingerFXPlayer {
         mp4LoadTag = newTag
         
         EML_DebugLog("\(myProfile)_MP4开始下载！")
-//        FallaDownloader.downloadMP4(from: mp4Url) { [weak self] videoPath in
+        // TODO: 📌MP4文件下载！！！
+//        Downloader.downloadMP4(from: mp4Url) { [weak self] videoPath in
 //            guard let self, self.mp4LoadTag == newTag else { return }
 //            EML_DebugLog("\(self.myProfile)_MP4下载成功！")
 //            self.mp4FilePath = videoPath
@@ -537,6 +538,7 @@ private extension RingerFXPlayer {
         
         guard svgaUrl.jp.isSvgaUrl else {
             EML_DebugLog("\(myProfile)_不是SVGA！是图片！开始下载图片!")
+            // TODO: 📌转用Kingfisher！！！
 //            YYWebImageManager.shared().requestImage(with: URL(string: svgaUrl) ?? URL(fileURLWithPath: svgaUrl), progress: nil, transform: nil) { [weak self] image, _, _, _, _ in
 //                Asyncs.main {
 //                    guard let self, self.svgaLoadTag == newTag else { return }
@@ -579,7 +581,8 @@ private extension RingerFXPlayer {
         }
         
         EML_DebugLog("\(myProfile)_SVGA开始下载！")
-//        FallaDownloader.downloadSVGA(from: svgaUrl) { [weak self] entity in
+        // TODO: 📌SVGA文件下载！！！
+//        Downloader.downloadSVGA(from: svgaUrl) { [weak self] entity in
 //            guard let self, self.svgaLoadTag == newTag else { return }
 //            EML_DebugLog("\(self.myProfile)_SVGA下载成功！")
 //            self.svgaResult = .entity(entity)
@@ -617,7 +620,8 @@ private extension RingerFXPlayer {
         loopMp4LoadTag = newTag
         
         EML_DebugLog("\(myProfile)_MP4(loop)开始下载！")
-//        FallaDownloader.downloadMP4(from: loopMp4Url) { [weak self] videoPath in
+        // TODO: 📌MP4文件下载！！！
+//        Downloader.downloadMP4(from: loopMp4Url) { [weak self] videoPath in
 //            guard let self, self.loopMp4LoadTag == newTag else { return }
 //            EML_DebugLog("\(self.myProfile)_MP4(loop)下载成功！")
 //            self.loopMp4FilePath = videoPath

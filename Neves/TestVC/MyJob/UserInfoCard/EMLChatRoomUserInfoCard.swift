@@ -172,43 +172,47 @@ private extension EMLChatRoomUserInfoCard {
 // MARK: - 数据处理
 private extension EMLChatRoomUserInfoCard {
     func fetchUserInfo() {
-//        let params: [AnyHashable : Any] = [
-//            "gid": CrShared.gid,
-//            "uid": uid,
-//            "isMystery": isMystery,
-//        ]
-//        JKRNetWorkManager.share().jkr_sendApi(withUrl: "/api/group/user/info", params: params) { [weak self] returnValue in
-//            guard let self, let dict = returnValue as? [String: Any],
-//                  let userInfo = UserInfo.mj_object(withKeyValues: dict) else { return }
-//            
-//            if self.isMystery, (JKRUserManager.shared().user?.hasMysteryInfoPower ?? false) == false {
-//                // JP_Test：神秘人调试ing
-////                if self.uid == 101610 {
-////                    let dataCardSkin = userInfo.dataCardSkin ?? CardSkin()
-////                    dataCardSkin.svga = "https://falla-res1.resygg.com/mystery/mystery_data_card.svga"
-////                    dataCardSkin.borderColor = "#CC3AFF"
-////                    dataCardSkin.gradientColor = ["#FFFFFF", "#F5D4FE"]
-////                    dataCardSkin.bgImage = "https://res-g.resygg.com/awss3_3169122_1725950235659808984_601631323.png"
-////                    userInfo.dataCardSkin = dataCardSkin
-////                    self.updateUserInfo(userInfo)
-////                    return
-////                }
-//                
-//                if let mysteryInfo = dict["mysteryInfo"] as? [String: Any], let mysteryDataCardSkin = mysteryInfo["mysteryDataCardSkin"] as? [String: Any] {
+        let uid = self.uid
+        var isMystery = self.isMystery
+        var userInfo: UserInfo? = nil
+        Asyncs.asyncDelay(0.3) {
+            guard let url = Bundle.main.url(forResource: "user_card_\(uid)_data", withExtension: "txt"),
+                  let data = try? Data(contentsOf: url),
+                  let dict = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+            else { return }
+            userInfo = UserInfo.mj_object(withKeyValues: dict)
+            
+            let hasMysteryInfoPower = Bool.random()
+            if isMystery, hasMysteryInfoPower == false {
+                // JP_Test：神秘人调试ing
+//                if uid == 101610 {
 //                    let dataCardSkin = userInfo.dataCardSkin ?? CardSkin()
-//                    dataCardSkin.svga = mysteryDataCardSkin["svga"] as? String ?? ""
-//                    dataCardSkin.topImage = mysteryDataCardSkin["topImage"] as? String ?? ""
-//                    dataCardSkin.borderColor = mysteryDataCardSkin["borderColor"] as? String ?? ""
-//                    dataCardSkin.gradientColor = mysteryDataCardSkin["gradientColor"] as? [String] ?? []
-//                    dataCardSkin.bgImage = mysteryDataCardSkin["bgImage"] as? String ?? ""
-//                    userInfo.dataCardSkin = dataCardSkin
+//                    dataCardSkin.svga = "https://falla-res1.resygg.com/mystery/mystery_data_card.svga"
+//                    dataCardSkin.borderColor = "#CC3AFF"
+//                    dataCardSkin.gradientColor = ["#FFFFFF", "#F5D4FE"]
+//                    dataCardSkin.bgImage = "https://res-g.resygg.com/awss3_3169122_1725950235659808984_601631323.png"
+//                    userInfo?.dataCardSkin = dataCardSkin
+//                    return
 //                }
-//            } else {
-//                self.isMystery = false
-//            }
-//            
-//            self.updateUserInfo(userInfo)
-//        } failure: { _ in } cancel: {}
+
+                if let mysteryInfo = dict["mysteryInfo"] as? [String: Any], let mysteryDataCardSkin = mysteryInfo["mysteryDataCardSkin"] as? [String: Any] {
+                    let dataCardSkin = userInfo?.dataCardSkin ?? CardSkin()
+                    dataCardSkin.svga = mysteryDataCardSkin["svga"] as? String ?? ""
+                    dataCardSkin.topImage = mysteryDataCardSkin["topImage"] as? String ?? ""
+                    dataCardSkin.borderColor = mysteryDataCardSkin["borderColor"] as? String ?? ""
+                    dataCardSkin.gradientColor = mysteryDataCardSkin["gradientColor"] as? [String] ?? []
+                    dataCardSkin.bgImage = mysteryDataCardSkin["bgImage"] as? String ?? ""
+                    userInfo?.dataCardSkin = dataCardSkin
+                }
+            } else {
+                isMystery = false
+            }
+            
+        } mainTask: { [weak self] in
+            guard let self, let userInfo else { return }
+            self.isMystery = isMystery
+            self.updateUserInfo(userInfo)
+        }
     }
     
     func updateUserInfo(_ userInfo: UserInfo) {

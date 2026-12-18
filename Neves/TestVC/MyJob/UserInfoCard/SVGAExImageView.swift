@@ -85,7 +85,7 @@ class SVGAExImageView: UIView {
     private var player: SVGAExPlayer? = nil
     
     /// 灰度处理标识（资源url的参数key）
-    private var grayscaleKey: String { "falla_grayscale" }
+    private var grayscaleKey: String { "jp_grayscale" }
     
     private var isAnimated = false
     
@@ -267,42 +267,45 @@ private extension SVGAExImageView {
             
             let kPlaceholder = placeholder ?? (isUseCurrentImageAsPlaceholder ? imgView.image : nil)
             
-//            var options: JKRWebImageOptions = []
-//            if animated {
-//                options.insert(.setImageWithFadeAnimation)
-//            }
-//            switch imgViewUseType {
-//            case .normal, .sweep:
-//                options.insert(.ignoreAnimatedImage)
-//            case .gif:
-//                if isGrayscale { // image的灰度处理#1：灰度处理无需展示动图
-//                    options.insert(.ignoreAnimatedImage)
-//                }
-//            }
-//            
-//            imgView.jkr_setImage(with: imgURL,
-//                                 placeholder: kPlaceholder,
-//                                 loadErrorPlaceholder: nil,
-//                                 options: options,
-//                                 progress: nil) { image, _ in
-//                if isGrayscale { // image的灰度处理#2：生成灰度图
-//                    return image.byGrayscale() ?? image
-//                } else {
-//                    return image
-//                }
-//            } completion: { [weak self] image, _, _, kURL, _ in
-//                guard let self, let sourceDidSet = self.sourceDidSet, image != nil, imgURL == kURL else { return }
-//                sourceDidSet(true)
-//            }
-//            
-//            if let sweepImgView = imgView as? SweepImageView {
-//                // image的灰度处理#3：灰度处理无需扫光
-//                if !isGrayscale, isSweep {
-//                    sweepImgView.startSweep()
-//                } else {
-//                    sweepImgView.stopSweep()
-//                }
-//            }
+            var options: KingfisherOptionsInfo = []
+            if animated {
+                options.append(.transition(.fade(showDuration)))
+            }
+            
+            // 普通图、扫光图，以及灰度图，都只加载动图首帧
+            let onlyFirstFrame = imgViewUseType != .gif || isGrayscale
+            if onlyFirstFrame {
+                options.append(.onlyLoadFirstFrame)
+            }
+
+            // 灰度处理
+            if isGrayscale {
+                options.append(.processor(BlackWhiteProcessor()))
+            }
+            
+            // 区分“首帧”和“完整动图”的缓存，避免同一 URL 混用时相互影响
+            let resource = imgURL.map {
+                KF.ImageResource(
+                    downloadURL: $0,
+                    cacheKey: $0.absoluteString + (onlyFirstFrame ? "|firstFrame" : "|fullImage")
+                )
+            }
+            
+            imgView.kf.setImage(with: resource,
+                                placeholder: kPlaceholder,
+                                options: options) { [weak self] result in
+                guard let self, case let .success(value) = result, value.source.url == imgURL else { return }
+                self.sourceDidSet?(true)
+            }
+            
+            if let sweepImgView = imgView as? SweepImageView {
+                // image的灰度处理#3：灰度处理无需扫光
+                if !isGrayscale, isSweep {
+                    sweepImgView.startSweep()
+                } else {
+                    sweepImgView.stopSweep()
+                }
+            }
             
         case let .svga(_, isGrayscale, placeholder):
             // svga的灰度处理#0：需要使用imgView展示首帧灰度图
@@ -486,6 +489,7 @@ extension SVGAExImageView: SVGAExPlayerDelegate {
         hideImage(isRemove: !isMultiplex, animated: isAnimated)
     }
     
+    // TODO: 📌转用Kingfisher！！！
 //    func svgaExPlayer(_ player: SVGAExPlayer, statusDidChanged status: SVGAExPlayerStatus, oldStatus: SVGAExPlayerStatus) {
 //        // 如果要灰度处理，必然是暂停中
 //        guard status == .paused, source.isGrayscale, let imgView else { return }

@@ -84,7 +84,7 @@ class EMLRankingRegionToggleButton: UIView {
     
     var countryUrl: String? = nil {
         didSet {
-//            countryView.jkr_setImage(with: URL(string: countryUrl ?? ""))
+            countryView.kf.setImage(with: URL(string: countryUrl ?? ""))
         }
     }
     
@@ -111,7 +111,7 @@ class EMLRankingRegionToggleButton: UIView {
         
         countryView.kf.setImage(with: URL(string: nationalFlag))
         // JP_Test
-//        countryView.jkr_cancelCurrentImageRequest()
+//        countryView.kf.cancelDownloadTask()
 //        countryView.image = "account_info_header_google".fa.image
         
         globalView.snp.updateConstraints { make in
